@@ -1,7 +1,7 @@
 
 from collections import defaultdict
 
-import numpy as np
+from src.detection.inference_math import inference_probabilities
 
 from src.detection.atomic_nli import (
     HYPOTHESES,
@@ -98,7 +98,7 @@ class BatchedNLI:
 
                     truncation=False,
 
-                    return_tensors="pt",
+                    return_tensors=getattr(self.runtime, "tensor_format", "pt"),
                 )
 
                 if inputs["input_ids"].shape[1] > 256:
@@ -108,28 +108,7 @@ class BatchedNLI:
                         "sequence length"
                     )
 
-                with self.runtime.torch.inference_mode():
-
-                    logits = self.runtime.model(
-                        **inputs
-                    ).logits
-
-                    probabilities = (
-                        self.runtime.torch.softmax(
-                            logits,
-                            dim=-1,
-                        )
-                        .cpu()
-                        .numpy()
-                    )
-
-                if not np.isfinite(
-                    probabilities
-                ).all():
-
-                    raise RuntimeError(
-                        "Non-finite inference scores"
-                    )
+                probabilities = inference_probabilities(self.runtime, inputs)
 
                 for item, scores in zip(
                     batch,

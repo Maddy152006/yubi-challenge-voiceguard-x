@@ -92,7 +92,7 @@ class NLIRuntime:
 
         self.tokenizer = (
             AutoTokenizer.from_pretrained(
-                MODEL_NAME
+                MODEL_NAME, revision=os.getenv("VG_MODEL_REVISION")
             )
         )
 
@@ -100,6 +100,7 @@ class NLIRuntime:
             AutoModelForSequenceClassification
             .from_pretrained(
                 MODEL_NAME,
+                revision=os.getenv("VG_MODEL_REVISION"),
                 use_safetensors=True,
             )
         )

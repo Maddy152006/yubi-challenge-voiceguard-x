@@ -1,12 +1,12 @@
 
 import os
+import hashlib
 import threading
 
 from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
-import torch
 import onnxruntime as ort
 
 from transformers import AutoTokenizer
@@ -56,10 +56,7 @@ class ONNXModel:
 
             feeds[name] = np.ascontiguousarray(
 
-                inputs[name]
-                .detach()
-                .cpu()
-                .numpy(),
+                inputs[name],
 
                 dtype=np.int64,
             )
@@ -74,7 +71,7 @@ class ONNXModel:
 
         return SimpleNamespace(
 
-            logits=torch.from_numpy(logits)
+            logits=logits
         )
 
 
@@ -105,7 +102,7 @@ class ONNXRuntime:
 
                 "VG_ONNX_MODEL",
 
-                r"D:\voiceguard_models\deberta_nli.onnx"
+                str(Path("models/deberta_nli.onnx"))
             )
         )
 
@@ -117,7 +114,7 @@ class ONNXRuntime:
                 f"{self.model_path}"
             )
 
-        self.torch = torch
+        self.tensor_format = "np"
 
         self.threads = threads
 
@@ -127,8 +124,8 @@ class ONNXRuntime:
 
             AutoTokenizer.from_pretrained(
 
-                MODEL_NAME,
-
+                os.getenv("VG_TOKENIZER", MODEL_NAME),
+                revision=os.getenv("VG_MODEL_REVISION"),
                 local_files_only=True,
             )
         )
@@ -150,3 +147,8 @@ class ONNXRuntime:
 
             threads=threads,
         )
+
+        with self.model_path.open("rb") as file:
+            model_sha = hashlib.file_digest(file, "sha256").hexdigest()
+        self.identity = {"model_sha256": model_sha,
+                         "tokenizer_sha256": hashlib.sha256(self.tokenizer.backend_tokenizer.to_str().encode()).hexdigest()}

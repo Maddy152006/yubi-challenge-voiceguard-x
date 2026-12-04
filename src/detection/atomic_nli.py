@@ -6,6 +6,7 @@ from time import perf_counter
 from collections import Counter
 
 from src.detection.nli_detector import get_runtime
+from src.detection.inference_math import inference_probabilities
 
 
 HYPOTHESES = {
@@ -121,19 +122,10 @@ def score_text(runtime, text):
 
             max_length=256,
 
-            return_tensors="pt",
+            return_tensors=getattr(runtime, "tensor_format", "pt"),
         )
 
-        with runtime.torch.inference_mode():
-
-            logits = runtime.model(
-                **inputs
-            ).logits
-
-            probabilities = runtime.torch.softmax(
-                logits,
-                dim=-1,
-            ).tolist()
+        probabilities = inference_probabilities(runtime, inputs).tolist()
 
         for item, scores in zip(
             batch,

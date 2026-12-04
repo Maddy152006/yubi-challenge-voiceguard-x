@@ -1,0 +1,8 @@
+-r requirements.txt
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.6.0+cpu
+transformers==4.51.3
+sentencepiece==0.2.0
+protobuf==5.29.4
+onnx==1.17.0
+onnxruntime==1.21.0

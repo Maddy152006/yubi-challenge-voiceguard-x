@@ -1,0 +1,13 @@
+VoiceGuard X — Third-party model attribution
+
+Model: cross-encoder/nli-deberta-v3-xsmall
+Source: https://huggingface.co/cross-encoder/nli-deberta-v3-xsmall
+Base model: microsoft/deberta-v3-xsmall
+License: Apache-2.0
+
+Modification: Exported to ONNX for CPU inference.
+
+Tokenizer revision:
+a150876415327c80daeff35ca6f68f5ed8cf5c24
+
+Original export revision was not independently verified.

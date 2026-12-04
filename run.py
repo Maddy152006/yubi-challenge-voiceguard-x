@@ -2,6 +2,9 @@
 import argparse
 import json
 import uuid
+from pathlib import Path
+from src.core.schemas import CallRecord
+from src.processing.onnx_service import ONNXAuditService
 
 from time import perf_counter
 
@@ -45,6 +48,7 @@ def main():
             "keyword",
             "semantic",
             "hybrid",
+            "onnx",
         ],
         default="hybrid",
     )
@@ -65,6 +69,8 @@ def main():
         action="store_true",
     )
 
+    parser.add_argument("--input", type=Path, help="JSONL CallRecord input; overrides generated calls")
+    parser.add_argument("--batch-size", type=int, default=8)
     args = parser.parse_args()
 
     if args.calls < 1:
@@ -88,7 +94,9 @@ def main():
         )
     )
 
-    pool = AuditWorkerPool(
+    if not 1 <= args.batch_size <= 8:
+        parser.error("--batch-size must be 1..8")
+    pool = ONNXAuditService(database=database, batch_size=args.batch_size) if args.mode == "onnx" else AuditWorkerPool(
 
         workers=args.workers,
 
@@ -100,6 +108,15 @@ def main():
     run_id = uuid.uuid4().hex[:12]
 
     def calls():
+        if args.input:
+            with args.input.open(encoding="utf-8-sig") as file:
+                for line in file:
+                    if line.strip():
+                        try:
+                            yield json.loads(line)
+                        except json.JSONDecodeError:
+                            yield {"invalid_jsonl": True}
+            return
 
         for _ in range(args.calls):
 
@@ -130,8 +147,8 @@ def main():
     print("AI Voice Agent Safety Verification Engine")
     print("=" * 60)
 
-    print(f"Calls: {args.calls:,}")
-    print(f"Workers: {args.workers}")
+    print(f"Input: {args.input}" if args.input else f"Calls: {args.calls:,}")
+    print(f"ONNX batch size: {args.batch_size}" if args.mode == "onnx" else f"Workers: {args.workers}")
     print(f"Detection mode: {args.mode}")
 
     print(
@@ -186,7 +203,7 @@ def main():
         "successful_audits":
             processed - counts["ERROR"],
 
-        "workers": args.workers,
+        "workers": 1 if args.mode == "onnx" else args.workers,
 
         "mode": args.mode,
 
@@ -257,7 +274,7 @@ def main():
             )
         )
 
-    if counts["ERROR"] or not integrity_valid:
+    if processed == 0 or counts["ERROR"] or not integrity_valid:
 
         raise SystemExit(1)
 

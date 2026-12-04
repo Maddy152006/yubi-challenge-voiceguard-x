@@ -1,0 +1,6 @@
+{
+    "model":  "cross-encoder/nli-deberta-v3-xsmall",
+    "cached_revision":  "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+    "onnx_sha256":  "df5decaa5c1cf1d722acdc4da9c5f81a62ab80e5d94c3c968e630bbef5bfdf70",
+    "provenance":  "Existing local export; cached revision resolved after export."
+}

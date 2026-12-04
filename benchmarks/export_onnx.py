@@ -1,5 +1,6 @@
 
 from pathlib import Path
+import os
 
 import numpy as np
 import torch
@@ -10,7 +11,7 @@ from src.detection.nli_detector import get_runtime
 
 
 MODEL_PATH = Path(
-    r"D:\voiceguard_models\deberta_nli.onnx"
+    os.getenv("VG_ONNX_MODEL", "models/deberta_nli.onnx")
 )
 
 

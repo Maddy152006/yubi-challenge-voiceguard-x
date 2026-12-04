@@ -1,0 +1,13 @@
+.git
+.venv
+venv
+**/__pycache__
+**/*.pyc
+**/*.db
+**/*.db-*
+**/*.tmp
+models
+.cache
+.pytest_cache
+.env
+*.zip

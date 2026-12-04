@@ -1,0 +1,16 @@
+services:
+  voiceguard:
+    image: voiceguard-x:v3-submission
+    platform: linux/amd64
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command:
+      - python
+      - run.py
+      - --input
+      - data/sample_calls.jsonl
+      - --mode
+      - onnx
+      - --batch-size
+      - "8"

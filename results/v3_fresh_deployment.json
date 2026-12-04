@@ -1,0 +1,30 @@
+{
+  "benchmark": "V3 fresh Docker engine deployment",
+  "date": "2026-12-04",
+  "docker_version": "29.0.0",
+  "architecture": "linux/amd64",
+  "cpu": "Intel Core i7-14650HX",
+  "logical_cpus": 24,
+  "available_memory_gib": 15.47,
+  "initial_docker_images": 0,
+  "initial_docker_containers": 0,
+  "runtime_content_size_mb": 475,
+  "runtime_digest": "sha256:098a4463abb922c7fdf816fb18240eae87743ff52dfeb6a4b3a79a827103482d",
+  "build_seconds": 118.976,
+  "run_seconds": 4.003,
+  "total_seconds": 122.979,
+  "time_limit_seconds": 180,
+  "within_time_limit": true,
+  "calls_processed": 3,
+  "successful_audits": 3,
+  "classification": {
+    "PASS": 1,
+    "REVIEW": 1,
+    "FAIL": 1,
+    "ERROR": 0
+  },
+  "audit_execution_seconds": 2.261,
+  "audit_chain_valid": true,
+  "local_model_mounts_required": false,
+  "benchmark_scope": "Runtime download, application build and sample execution after source acquisition and Docker installation"
+}
