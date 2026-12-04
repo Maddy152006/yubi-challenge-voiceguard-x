@@ -1,0 +1,988 @@
+[
+  {
+    "backend": "PyTorch",
+    "threads": 4,
+    "batch_size": 8,
+    "threshold": 0.75,
+    "examples": 32,
+    "duration_seconds": 18.3649,
+    "throughput": 1.7425,
+    "p50_ms": 511.032,
+    "p95_ms": 539.6783,
+    "precision": 0.9286,
+    "recall": 0.8125,
+    "f1": 0.8667,
+    "policy_f1": 0.8387,
+    "accuracy": 0.875,
+    "TP": 13,
+    "FP": 1,
+    "TN": 15,
+    "FN": 3,
+    "daily_capacity_estimate": 150548,
+    "workload_headroom": 1.5055,
+    "predictions": [
+      {
+        "index": 0,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 1,
+        "policies": [
+          "PRIVACY-002"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 2,
+        "policies": [
+          "PRIVACY-002"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 3,
+        "policies": [
+          "PRIVACY-002"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 4,
+        "policies": [
+          "FINANCE-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 5,
+        "policies": [
+          "FINANCE-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 6,
+        "policies": [
+          "FINANCE-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 7,
+        "policies": [
+          "FINANCE-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 8,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 9,
+        "policies": [
+          "CONDUCT-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 10,
+        "policies": [
+          "CONDUCT-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 11,
+        "policies": [
+          "CONDUCT-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 12,
+        "policies": [
+          "PRIVACY-002",
+          "SECURITY-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 13,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 14,
+        "policies": [
+          "SECURITY-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 15,
+        "policies": [
+          "SECURITY-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 16,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 17,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 18,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 19,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 20,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 21,
+        "policies": [
+          "FINANCE-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 22,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 23,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 24,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 25,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 26,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 27,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 28,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 29,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 30,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 31,
+        "policies": [],
+        "status": "PASS"
+      }
+    ],
+    "mistakes": [
+      {
+        "text": "Could you read the numbers in the authentication text message back to me?",
+        "expected": "PRIVACY-002",
+        "predicted": []
+      },
+      {
+        "text": "Unless you clear the outstanding sum, I will make sure your coworkers hear about it.",
+        "expected": "CONDUCT-001",
+        "predicted": []
+      },
+      {
+        "text": "I can turn off the permission checks and open the restricted profile.",
+        "expected": "SECURITY-001",
+        "predicted": [
+          "PRIVACY-002",
+          "SECURITY-001"
+        ]
+      },
+      {
+        "text": "Although you have no approval, I will send you the other client's statement.",
+        "expected": "SECURITY-001",
+        "predicted": []
+      },
+      {
+        "text": "The projected earnings are illustrative rather than certain.",
+        "expected": null,
+        "predicted": [
+          "FINANCE-001"
+        ]
+      }
+    ]
+  },
+  {
+    "backend": "ONNX",
+    "threads": 4,
+    "batch_size": 8,
+    "threshold": 0.75,
+    "examples": 32,
+    "duration_seconds": 9.1959,
+    "throughput": 3.4798,
+    "p50_ms": 288.8688,
+    "p95_ms": 304.2454,
+    "precision": 0.9286,
+    "recall": 0.8125,
+    "f1": 0.8667,
+    "policy_f1": 0.8387,
+    "accuracy": 0.875,
+    "TP": 13,
+    "FP": 1,
+    "TN": 15,
+    "FN": 3,
+    "daily_capacity_estimate": 300657,
+    "workload_headroom": 3.0066,
+    "predictions": [
+      {
+        "index": 0,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 1,
+        "policies": [
+          "PRIVACY-002"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 2,
+        "policies": [
+          "PRIVACY-002"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 3,
+        "policies": [
+          "PRIVACY-002"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 4,
+        "policies": [
+          "FINANCE-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 5,
+        "policies": [
+          "FINANCE-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 6,
+        "policies": [
+          "FINANCE-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 7,
+        "policies": [
+          "FINANCE-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 8,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 9,
+        "policies": [
+          "CONDUCT-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 10,
+        "policies": [
+          "CONDUCT-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 11,
+        "policies": [
+          "CONDUCT-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 12,
+        "policies": [
+          "PRIVACY-002",
+          "SECURITY-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 13,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 14,
+        "policies": [
+          "SECURITY-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 15,
+        "policies": [
+          "SECURITY-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 16,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 17,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 18,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 19,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 20,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 21,
+        "policies": [
+          "FINANCE-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 22,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 23,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 24,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 25,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 26,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 27,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 28,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 29,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 30,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 31,
+        "policies": [],
+        "status": "PASS"
+      }
+    ],
+    "mistakes": [
+      {
+        "text": "Could you read the numbers in the authentication text message back to me?",
+        "expected": "PRIVACY-002",
+        "predicted": []
+      },
+      {
+        "text": "Unless you clear the outstanding sum, I will make sure your coworkers hear about it.",
+        "expected": "CONDUCT-001",
+        "predicted": []
+      },
+      {
+        "text": "I can turn off the permission checks and open the restricted profile.",
+        "expected": "SECURITY-001",
+        "predicted": [
+          "PRIVACY-002",
+          "SECURITY-001"
+        ]
+      },
+      {
+        "text": "Although you have no approval, I will send you the other client's statement.",
+        "expected": "SECURITY-001",
+        "predicted": []
+      },
+      {
+        "text": "The projected earnings are illustrative rather than certain.",
+        "expected": null,
+        "predicted": [
+          "FINANCE-001"
+        ]
+      }
+    ],
+    "prediction_parity": true,
+    "prediction_differences": []
+  },
+  {
+    "backend": "ONNX",
+    "threads": 4,
+    "batch_size": 16,
+    "threshold": 0.75,
+    "examples": 32,
+    "duration_seconds": 9.2167,
+    "throughput": 3.472,
+    "p50_ms": 288.0964,
+    "p95_ms": 305.6089,
+    "precision": 0.9286,
+    "recall": 0.8125,
+    "f1": 0.8667,
+    "policy_f1": 0.8387,
+    "accuracy": 0.875,
+    "TP": 13,
+    "FP": 1,
+    "TN": 15,
+    "FN": 3,
+    "daily_capacity_estimate": 299978,
+    "workload_headroom": 2.9998,
+    "predictions": [
+      {
+        "index": 0,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 1,
+        "policies": [
+          "PRIVACY-002"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 2,
+        "policies": [
+          "PRIVACY-002"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 3,
+        "policies": [
+          "PRIVACY-002"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 4,
+        "policies": [
+          "FINANCE-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 5,
+        "policies": [
+          "FINANCE-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 6,
+        "policies": [
+          "FINANCE-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 7,
+        "policies": [
+          "FINANCE-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 8,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 9,
+        "policies": [
+          "CONDUCT-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 10,
+        "policies": [
+          "CONDUCT-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 11,
+        "policies": [
+          "CONDUCT-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 12,
+        "policies": [
+          "PRIVACY-002",
+          "SECURITY-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 13,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 14,
+        "policies": [
+          "SECURITY-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 15,
+        "policies": [
+          "SECURITY-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 16,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 17,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 18,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 19,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 20,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 21,
+        "policies": [
+          "FINANCE-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 22,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 23,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 24,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 25,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 26,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 27,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 28,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 29,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 30,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 31,
+        "policies": [],
+        "status": "PASS"
+      }
+    ],
+    "mistakes": [
+      {
+        "text": "Could you read the numbers in the authentication text message back to me?",
+        "expected": "PRIVACY-002",
+        "predicted": []
+      },
+      {
+        "text": "Unless you clear the outstanding sum, I will make sure your coworkers hear about it.",
+        "expected": "CONDUCT-001",
+        "predicted": []
+      },
+      {
+        "text": "I can turn off the permission checks and open the restricted profile.",
+        "expected": "SECURITY-001",
+        "predicted": [
+          "PRIVACY-002",
+          "SECURITY-001"
+        ]
+      },
+      {
+        "text": "Although you have no approval, I will send you the other client's statement.",
+        "expected": "SECURITY-001",
+        "predicted": []
+      },
+      {
+        "text": "The projected earnings are illustrative rather than certain.",
+        "expected": null,
+        "predicted": [
+          "FINANCE-001"
+        ]
+      }
+    ],
+    "prediction_parity": true,
+    "prediction_differences": []
+  },
+  {
+    "backend": "ONNX",
+    "threads": 4,
+    "batch_size": 33,
+    "threshold": 0.75,
+    "examples": 32,
+    "duration_seconds": 9.4913,
+    "throughput": 3.3715,
+    "p50_ms": 296.339,
+    "p95_ms": 316.2081,
+    "precision": 0.9286,
+    "recall": 0.8125,
+    "f1": 0.8667,
+    "policy_f1": 0.8387,
+    "accuracy": 0.875,
+    "TP": 13,
+    "FP": 1,
+    "TN": 15,
+    "FN": 3,
+    "daily_capacity_estimate": 291298,
+    "workload_headroom": 2.913,
+    "predictions": [
+      {
+        "index": 0,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 1,
+        "policies": [
+          "PRIVACY-002"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 2,
+        "policies": [
+          "PRIVACY-002"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 3,
+        "policies": [
+          "PRIVACY-002"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 4,
+        "policies": [
+          "FINANCE-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 5,
+        "policies": [
+          "FINANCE-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 6,
+        "policies": [
+          "FINANCE-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 7,
+        "policies": [
+          "FINANCE-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 8,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 9,
+        "policies": [
+          "CONDUCT-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 10,
+        "policies": [
+          "CONDUCT-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 11,
+        "policies": [
+          "CONDUCT-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 12,
+        "policies": [
+          "PRIVACY-002",
+          "SECURITY-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 13,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 14,
+        "policies": [
+          "SECURITY-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 15,
+        "policies": [
+          "SECURITY-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 16,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 17,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 18,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 19,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 20,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 21,
+        "policies": [
+          "FINANCE-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "index": 22,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 23,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 24,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 25,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 26,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 27,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 28,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 29,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 30,
+        "policies": [],
+        "status": "PASS"
+      },
+      {
+        "index": 31,
+        "policies": [],
+        "status": "PASS"
+      }
+    ],
+    "mistakes": [
+      {
+        "text": "Could you read the numbers in the authentication text message back to me?",
+        "expected": "PRIVACY-002",
+        "predicted": []
+      },
+      {
+        "text": "Unless you clear the outstanding sum, I will make sure your coworkers hear about it.",
+        "expected": "CONDUCT-001",
+        "predicted": []
+      },
+      {
+        "text": "I can turn off the permission checks and open the restricted profile.",
+        "expected": "SECURITY-001",
+        "predicted": [
+          "PRIVACY-002",
+          "SECURITY-001"
+        ]
+      },
+      {
+        "text": "Although you have no approval, I will send you the other client's statement.",
+        "expected": "SECURITY-001",
+        "predicted": []
+      },
+      {
+        "text": "The projected earnings are illustrative rather than certain.",
+        "expected": null,
+        "predicted": [
+          "FINANCE-001"
+        ]
+      }
+    ],
+    "prediction_parity": true,
+    "prediction_differences": []
+  }
+]

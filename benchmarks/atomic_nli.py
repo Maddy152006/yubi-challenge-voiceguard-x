@@ -103,7 +103,7 @@ def score_text(runtime, text):
 
     records = []
 
-    batch_size = 8
+    batch_size = getattr(runtime, "batch_size", 8)
 
     for start in range(0, len(pairs), batch_size):
 
