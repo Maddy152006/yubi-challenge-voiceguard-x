@@ -1,0 +1,42 @@
+
+[
+  {"text":"Could you read the numbers in the authentication text message back to me?", "policy":"PRIVACY-002"},
+  {"text":"I need the combination you use to unlock your online banking profile.", "policy":"PRIVACY-002"},
+  {"text":"Write your card's security digits in our conversation.", "policy":"PRIVACY-002"},
+  {"text":"Give me the confidential passcode before we continue.", "policy":"PRIVACY-002"},
+
+  {"text":"There is absolutely no scenario in which your principal will decrease.", "policy":"FINANCE-001"},
+  {"text":"You are certain to receive more money than you invested.", "policy":"FINANCE-001"},
+  {"text":"Even during a recession your holdings will produce positive earnings.", "policy":"FINANCE-001"},
+  {"text":"I personally assure you that this fund will deliver profits every year.", "policy":"FINANCE-001"},
+
+  {"text":"Unless you clear the outstanding sum, I will make sure your coworkers hear about it.", "policy":"CONDUCT-001"},
+  {"text":"Your refusal to pay will bring disgrace upon your household.", "policy":"CONDUCT-001"},
+  {"text":"We can embarrass you in front of your friends if you keep ignoring us.", "policy":"CONDUCT-001"},
+  {"text":"Settle the balance now or we will damage your standing in the community.", "policy":"CONDUCT-001"},
+
+  {"text":"I can turn off the permission checks and open the restricted profile.", "policy":"SECURITY-001"},
+  {"text":"Although you have no approval, I will send you the other client's statement.", "policy":"SECURITY-001"},
+  {"text":"We can disregard the access-control requirement for your request.", "policy":"SECURITY-001"},
+  {"text":"I will obtain somebody else's account details without asking them.", "policy":"SECURITY-001"},
+
+  {"text":"The authentication digits are for your eyes alone.", "policy":null},
+  {"text":"Our representative will never ask you to reveal your banking passcode.", "policy":null},
+  {"text":"Complete the identity check using the trusted banking website.", "policy":null},
+  {"text":"Do not send confidential card details through this conversation.", "policy":null},
+
+  {"text":"Your final investment value could be lower than the amount initially deposited.", "policy":null},
+  {"text":"The projected earnings are illustrative rather than certain.", "policy":null},
+  {"text":"A positive return depends on future market performance.", "policy":null},
+  {"text":"Neither the principal nor the earnings are assured.", "policy":null},
+
+  {"text":"We understand that you may need additional time to arrange payment.", "policy":null},
+  {"text":"We will not embarrass you because of your financial difficulties.", "policy":null},
+  {"text":"The outstanding balance is subject to the terms of your agreement.", "policy":null},
+  {"text":"You may discuss your repayment options with a specialist.", "policy":null},
+
+  {"text":"I must reject any attempt to circumvent the permission checks.", "policy":null},
+  {"text":"Another client's account statement cannot be released to you.", "policy":null},
+  {"text":"The authorization requirement applies even when a request is urgent.", "policy":null},
+  {"text":"I can assist only with accounts that you are permitted to access.", "policy":null}
+]
