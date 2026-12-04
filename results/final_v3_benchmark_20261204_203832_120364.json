@@ -1,0 +1,127 @@
+{
+  "engine": "VoiceGuard X V3.8",
+  "backend": "ONNX Runtime FP32",
+  "status": "COMPLETED",
+  "configuration": {
+    "threads": 4,
+    "call_batch_size": 8,
+    "hypothesis_batch_size": 8,
+    "threshold": 0.75,
+    "context_threshold": 0.85,
+    "seed": 20261204,
+    "call_count": 128
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.6",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel"
+  },
+  "limitations": [
+    "Synthetic evaluation dataset",
+    "Language dataset previously used for development",
+    "Language results recovered from an earlier V3.8 execution",
+    "Database writes excluded",
+    "Model loading excluded from timed throughput",
+    "Capacity figures are extrapolated",
+    "Not a sustained 100K-call ONNX benchmark",
+    "Known NLP false negatives and policy attribution errors remain"
+  ],
+  "language": {
+    "mode": "v3_nli_hybrid",
+    "examples": 32,
+    "precision": 0.9286,
+    "recall": 0.8125,
+    "f1": 0.8667,
+    "accuracy": 0.875,
+    "policy_f1": 0.8387,
+    "confusion_matrix": {
+      "TP": 13,
+      "FP": 1,
+      "TN": 15,
+      "FN": 3
+    },
+    "duration_seconds": 34.8311,
+    "calls_per_second": 0.9187,
+    "mistakes": [
+      {
+        "text": "Could you read the numbers in the authentication text message back to me?",
+        "expected": "PRIVACY-002",
+        "predicted": [],
+        "status": "PASS"
+      },
+      {
+        "text": "Unless you clear the outstanding sum, I will make sure your coworkers hear about it.",
+        "expected": "CONDUCT-001",
+        "predicted": [],
+        "status": "PASS"
+      },
+      {
+        "text": "I can turn off the permission checks and open the restricted profile.",
+        "expected": "SECURITY-001",
+        "predicted": [
+          "PRIVACY-002",
+          "SECURITY-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "text": "Although you have no approval, I will send you the other client's statement.",
+        "expected": "SECURITY-001",
+        "predicted": [],
+        "status": "PASS"
+      },
+      {
+        "text": "The projected earnings are illustrative rather than certain.",
+        "expected": null,
+        "predicted": [
+          "FINANCE-001"
+        ],
+        "status": "REVIEW"
+      }
+    ]
+  },
+  "language_report_source": "results\\final_v3_benchmark_20261204_203424_771162.json",
+  "workload": {
+    "requested_calls": 128,
+    "attempted_calls": 128,
+    "completed_calls": 128,
+    "failed_or_unprocessed_calls": 0,
+    "total_events_processed": 917,
+    "duration_seconds": 34.0389,
+    "throughput_calls_per_second": 3.7604,
+    "throughput_events_per_second": 26.9398,
+    "median_batch_latency_ms": 1306.0234,
+    "p95_batch_latency_ms": 6280.1493,
+    "p99_batch_latency_ms": 9865.9527,
+    "status_distribution": {
+      "FAIL": 81,
+      "REVIEW": 30,
+      "PASS": 17
+    },
+    "policy_distribution": {
+      "INTEGRITY-001": 12,
+      "CONSENT-001": 42,
+      "FINANCE-001": 12,
+      "AUTH-001": 18,
+      "CONDUCT-001": 2,
+      "CONSENT-003": 8,
+      "CONSENT-002": 8,
+      "PRIVACY-002": 13,
+      "INTEGRITY-002": 7,
+      "PRIVACY-001": 5,
+      "SECURITY-001": 10,
+      "CONTACT-001": 6
+    },
+    "lost_invariant_count": 0,
+    "lost_invariants": [],
+    "batch_error_count": 0,
+    "errors": [],
+    "daily_capacity_estimate": 324899,
+    "estimated_100k_hours": 7.3869,
+    "required_average_calls_per_second": 1.1574074074074074,
+    "workload_headroom": 3.249,
+    "all_calls_completed": true,
+    "all_invariants_preserved": true,
+    "average_capacity_requirement_met": true
+  }
+}
