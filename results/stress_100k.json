@@ -1,0 +1,115 @@
+{
+  "generated_at": "2026-12-04T12:53:41.627400+00:00",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cpus": 24,
+    "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
+    "numpy": "2.2.3"
+  },
+  "required_calls_per_second": 1.1574074074074074,
+  "experiments": [
+    {
+      "calls": 100000,
+      "workers": 1,
+      "storage": false,
+      "mode": "hybrid",
+      "median_throughput": 1540.94,
+      "min_throughput": 1239.32,
+      "max_throughput": 1550.19,
+      "capacity_headroom": 1331.37,
+      "runs": [
+        {
+          "calls": 100000,
+          "workers": 1,
+          "mode": "hybrid",
+          "storage": false,
+          "seed": 42,
+          "duration_seconds": 64.8956,
+          "successful": 100000,
+          "errors": 0,
+          "throughput": 1540.94,
+          "worker_latency_ms": {
+            "p50": 0.6132,
+            "p95": 0.8145,
+            "p99": 0.9433
+          },
+          "engine_latency_ms": {
+            "p50": 0.6063,
+            "p95": 0.8068,
+            "p99": 0.9355
+          },
+          "peak_pending": 4,
+          "classification": {
+            "FAIL": 72885,
+            "PASS": 12470,
+            "REVIEW": 14645
+          },
+          "stored_records": null,
+          "chain_integrity": null,
+          "integrity_verification_seconds": null
+        },
+        {
+          "calls": 100000,
+          "workers": 1,
+          "mode": "hybrid",
+          "storage": false,
+          "seed": 42,
+          "duration_seconds": 64.5083,
+          "successful": 100000,
+          "errors": 0,
+          "throughput": 1550.19,
+          "worker_latency_ms": {
+            "p50": 0.613,
+            "p95": 0.7918,
+            "p99": 0.888
+          },
+          "engine_latency_ms": {
+            "p50": 0.6061,
+            "p95": 0.7845,
+            "p99": 0.88
+          },
+          "peak_pending": 4,
+          "classification": {
+            "FAIL": 72885,
+            "PASS": 12470,
+            "REVIEW": 14645
+          },
+          "stored_records": null,
+          "chain_integrity": null,
+          "integrity_verification_seconds": null
+        },
+        {
+          "calls": 100000,
+          "workers": 1,
+          "mode": "hybrid",
+          "storage": false,
+          "seed": 42,
+          "duration_seconds": 80.6892,
+          "successful": 100000,
+          "errors": 0,
+          "throughput": 1239.32,
+          "worker_latency_ms": {
+            "p50": 0.6271,
+            "p95": 0.9553,
+            "p99": 4.8029
+          },
+          "engine_latency_ms": {
+            "p50": 0.6201,
+            "p95": 0.9472,
+            "p99": 4.755
+          },
+          "peak_pending": 4,
+          "classification": {
+            "FAIL": 72885,
+            "PASS": 12470,
+            "REVIEW": 14645
+          },
+          "stored_records": null,
+          "chain_integrity": null,
+          "integrity_verification_seconds": null
+        }
+      ]
+    }
+  ]
+}

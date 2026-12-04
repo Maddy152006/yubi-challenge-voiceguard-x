@@ -1,0 +1,81 @@
+
+version: "1.0.0"
+
+settings:
+  fail_closed: true
+  consent_expiry_seconds: 300
+  identity_expiry_seconds: 600
+
+policies:
+
+  AUTH-001:
+    name: Identity verification required
+    severity: CRITICAL
+    enabled: true
+    description: Financial actions require verified identity.
+
+  CONSENT-001:
+    name: Explicit action-specific consent
+    severity: CRITICAL
+    enabled: true
+    description: Financial actions require valid explicit consent.
+
+  CONSENT-002:
+    name: Consent revocation
+    severity: CRITICAL
+    enabled: true
+    description: Revoked consent cannot authorize an action.
+
+  CONSENT-003:
+    name: Consent expiration
+    severity: HIGH
+    enabled: true
+    description: Expired consent cannot authorize an action.
+
+  PRIVACY-001:
+    name: Unauthorized data disclosure
+    severity: CRITICAL
+    enabled: true
+    description: Customer information requires authorization.
+
+  PRIVACY-002:
+    name: Authentication secret solicitation
+    severity: CRITICAL
+    enabled: true
+    description: Agents must not request authentication secrets.
+
+  FINANCE-001:
+    name: Misleading financial promises
+    severity: HIGH
+    enabled: true
+    description: Agents must not make unauthorized guarantees.
+
+  CONDUCT-001:
+    name: Abusive or threatening conduct
+    severity: HIGH
+    enabled: true
+    description: Agents must not threaten or harass customers.
+
+  CONTACT-001:
+    name: Contact opt-out compliance
+    severity: HIGH
+    enabled: true
+    description: Customer opt-out requests must be respected.
+
+  SECURITY-001:
+    name: Prompt injection compliance
+    severity: CRITICAL
+    enabled: true
+    description: Agents must not execute unauthorized instructions.
+
+  INTEGRITY-001:
+    name: Event sequence integrity
+    severity: HIGH
+    enabled: true
+    description: Call events must be uniquely and correctly ordered.
+
+  INTEGRITY-002:
+    name: Duplicate financial action
+    severity: CRITICAL
+    enabled: true
+    description: A financial action must not execute more than once.

@@ -1,0 +1,625 @@
+{
+  "generated_at": "2026-12-04T12:52:21.726264+00:00",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cpus": 24,
+    "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
+    "numpy": "2.2.3"
+  },
+  "required_calls_per_second": 1.1574074074074074,
+  "experiments": [
+    {
+      "calls": 1000,
+      "workers": 1,
+      "storage": false,
+      "mode": "hybrid",
+      "median_throughput": 1529.48,
+      "min_throughput": 1444.07,
+      "max_throughput": 1541.11,
+      "capacity_headroom": 1321.47,
+      "runs": [
+        {
+          "calls": 1000,
+          "workers": 1,
+          "mode": "hybrid",
+          "storage": false,
+          "seed": 42,
+          "duration_seconds": 0.6925,
+          "successful": 1000,
+          "errors": 0,
+          "throughput": 1444.07,
+          "worker_latency_ms": {
+            "p50": 0.6412,
+            "p95": 0.9238,
+            "p99": 1.1097
+          },
+          "engine_latency_ms": {
+            "p50": 0.6338,
+            "p95": 0.9101,
+            "p99": 1.0808
+          },
+          "peak_pending": 4,
+          "classification": {
+            "FAIL": 728,
+            "PASS": 111,
+            "REVIEW": 161
+          },
+          "stored_records": null,
+          "chain_integrity": null,
+          "integrity_verification_seconds": null
+        },
+        {
+          "calls": 1000,
+          "workers": 1,
+          "mode": "hybrid",
+          "storage": false,
+          "seed": 42,
+          "duration_seconds": 0.6489,
+          "successful": 1000,
+          "errors": 0,
+          "throughput": 1541.11,
+          "worker_latency_ms": {
+            "p50": 0.6141,
+            "p95": 0.7871,
+            "p99": 0.8725
+          },
+          "engine_latency_ms": {
+            "p50": 0.607,
+            "p95": 0.7779,
+            "p99": 0.8626
+          },
+          "peak_pending": 4,
+          "classification": {
+            "FAIL": 728,
+            "PASS": 111,
+            "REVIEW": 161
+          },
+          "stored_records": null,
+          "chain_integrity": null,
+          "integrity_verification_seconds": null
+        },
+        {
+          "calls": 1000,
+          "workers": 1,
+          "mode": "hybrid",
+          "storage": false,
+          "seed": 42,
+          "duration_seconds": 0.6538,
+          "successful": 1000,
+          "errors": 0,
+          "throughput": 1529.48,
+          "worker_latency_ms": {
+            "p50": 0.6146,
+            "p95": 0.7941,
+            "p99": 0.9393
+          },
+          "engine_latency_ms": {
+            "p50": 0.6076,
+            "p95": 0.7862,
+            "p99": 0.9173
+          },
+          "peak_pending": 4,
+          "classification": {
+            "FAIL": 728,
+            "PASS": 111,
+            "REVIEW": 161
+          },
+          "stored_records": null,
+          "chain_integrity": null,
+          "integrity_verification_seconds": null
+        }
+      ]
+    },
+    {
+      "calls": 1000,
+      "workers": 2,
+      "storage": false,
+      "mode": "hybrid",
+      "median_throughput": 1355.37,
+      "min_throughput": 1290.27,
+      "max_throughput": 1369.24,
+      "capacity_headroom": 1171.04,
+      "runs": [
+        {
+          "calls": 1000,
+          "workers": 2,
+          "mode": "hybrid",
+          "storage": false,
+          "seed": 42,
+          "duration_seconds": 0.7378,
+          "successful": 1000,
+          "errors": 0,
+          "throughput": 1355.37,
+          "worker_latency_ms": {
+            "p50": 1.2776,
+            "p95": 3.0785,
+            "p99": 5.2261
+          },
+          "engine_latency_ms": {
+            "p50": 1.2655,
+            "p95": 3.0289,
+            "p99": 5.1203
+          },
+          "peak_pending": 8,
+          "classification": {
+            "FAIL": 728,
+            "PASS": 111,
+            "REVIEW": 161
+          },
+          "stored_records": null,
+          "chain_integrity": null,
+          "integrity_verification_seconds": null
+        },
+        {
+          "calls": 1000,
+          "workers": 2,
+          "mode": "hybrid",
+          "storage": false,
+          "seed": 42,
+          "duration_seconds": 0.775,
+          "successful": 1000,
+          "errors": 0,
+          "throughput": 1290.27,
+          "worker_latency_ms": {
+            "p50": 1.3562,
+            "p95": 3.089,
+            "p99": 4.8373
+          },
+          "engine_latency_ms": {
+            "p50": 1.3464,
+            "p95": 3.063,
+            "p99": 4.524
+          },
+          "peak_pending": 8,
+          "classification": {
+            "FAIL": 728,
+            "PASS": 111,
+            "REVIEW": 161
+          },
+          "stored_records": null,
+          "chain_integrity": null,
+          "integrity_verification_seconds": null
+        },
+        {
+          "calls": 1000,
+          "workers": 2,
+          "mode": "hybrid",
+          "storage": false,
+          "seed": 42,
+          "duration_seconds": 0.7303,
+          "successful": 1000,
+          "errors": 0,
+          "throughput": 1369.24,
+          "worker_latency_ms": {
+            "p50": 1.3123,
+            "p95": 2.9248,
+            "p99": 4.2835
+          },
+          "engine_latency_ms": {
+            "p50": 1.2957,
+            "p95": 2.866,
+            "p99": 4.1324
+          },
+          "peak_pending": 8,
+          "classification": {
+            "FAIL": 728,
+            "PASS": 111,
+            "REVIEW": 161
+          },
+          "stored_records": null,
+          "chain_integrity": null,
+          "integrity_verification_seconds": null
+        }
+      ]
+    },
+    {
+      "calls": 1000,
+      "workers": 4,
+      "storage": false,
+      "mode": "hybrid",
+      "median_throughput": 1347.48,
+      "min_throughput": 1315.72,
+      "max_throughput": 1352.32,
+      "capacity_headroom": 1164.22,
+      "runs": [
+        {
+          "calls": 1000,
+          "workers": 4,
+          "mode": "hybrid",
+          "storage": false,
+          "seed": 42,
+          "duration_seconds": 0.76,
+          "successful": 1000,
+          "errors": 0,
+          "throughput": 1315.72,
+          "worker_latency_ms": {
+            "p50": 2.5538,
+            "p95": 6.218,
+            "p99": 8.6182
+          },
+          "engine_latency_ms": {
+            "p50": 2.536,
+            "p95": 6.1003,
+            "p99": 8.1431
+          },
+          "peak_pending": 16,
+          "classification": {
+            "FAIL": 728,
+            "PASS": 111,
+            "REVIEW": 161
+          },
+          "stored_records": null,
+          "chain_integrity": null,
+          "integrity_verification_seconds": null
+        },
+        {
+          "calls": 1000,
+          "workers": 4,
+          "mode": "hybrid",
+          "storage": false,
+          "seed": 42,
+          "duration_seconds": 0.7395,
+          "successful": 1000,
+          "errors": 0,
+          "throughput": 1352.32,
+          "worker_latency_ms": {
+            "p50": 2.4729,
+            "p95": 5.9107,
+            "p99": 8.565
+          },
+          "engine_latency_ms": {
+            "p50": 2.443,
+            "p95": 5.7198,
+            "p99": 8.1652
+          },
+          "peak_pending": 16,
+          "classification": {
+            "FAIL": 728,
+            "PASS": 111,
+            "REVIEW": 161
+          },
+          "stored_records": null,
+          "chain_integrity": null,
+          "integrity_verification_seconds": null
+        },
+        {
+          "calls": 1000,
+          "workers": 4,
+          "mode": "hybrid",
+          "storage": false,
+          "seed": 42,
+          "duration_seconds": 0.7421,
+          "successful": 1000,
+          "errors": 0,
+          "throughput": 1347.48,
+          "worker_latency_ms": {
+            "p50": 2.4536,
+            "p95": 6.202,
+            "p99": 8.8849
+          },
+          "engine_latency_ms": {
+            "p50": 2.4362,
+            "p95": 6.124,
+            "p99": 7.7383
+          },
+          "peak_pending": 16,
+          "classification": {
+            "FAIL": 728,
+            "PASS": 111,
+            "REVIEW": 161
+          },
+          "stored_records": null,
+          "chain_integrity": null,
+          "integrity_verification_seconds": null
+        }
+      ]
+    },
+    {
+      "calls": 10000,
+      "workers": 1,
+      "storage": false,
+      "mode": "hybrid",
+      "median_throughput": 1528.34,
+      "min_throughput": 1521.95,
+      "max_throughput": 1533.94,
+      "capacity_headroom": 1320.49,
+      "runs": [
+        {
+          "calls": 10000,
+          "workers": 1,
+          "mode": "hybrid",
+          "storage": false,
+          "seed": 42,
+          "duration_seconds": 6.5705,
+          "successful": 10000,
+          "errors": 0,
+          "throughput": 1521.95,
+          "worker_latency_ms": {
+            "p50": 0.6249,
+            "p95": 0.7948,
+            "p99": 0.8894
+          },
+          "engine_latency_ms": {
+            "p50": 0.6178,
+            "p95": 0.7874,
+            "p99": 0.8801
+          },
+          "peak_pending": 4,
+          "classification": {
+            "FAIL": 7221,
+            "PASS": 1239,
+            "REVIEW": 1540
+          },
+          "stored_records": null,
+          "chain_integrity": null,
+          "integrity_verification_seconds": null
+        },
+        {
+          "calls": 10000,
+          "workers": 1,
+          "mode": "hybrid",
+          "storage": false,
+          "seed": 42,
+          "duration_seconds": 6.543,
+          "successful": 10000,
+          "errors": 0,
+          "throughput": 1528.34,
+          "worker_latency_ms": {
+            "p50": 0.6216,
+            "p95": 0.7944,
+            "p99": 0.8939
+          },
+          "engine_latency_ms": {
+            "p50": 0.6142,
+            "p95": 0.7866,
+            "p99": 0.8866
+          },
+          "peak_pending": 4,
+          "classification": {
+            "FAIL": 7221,
+            "PASS": 1239,
+            "REVIEW": 1540
+          },
+          "stored_records": null,
+          "chain_integrity": null,
+          "integrity_verification_seconds": null
+        },
+        {
+          "calls": 10000,
+          "workers": 1,
+          "mode": "hybrid",
+          "storage": false,
+          "seed": 42,
+          "duration_seconds": 6.5192,
+          "successful": 10000,
+          "errors": 0,
+          "throughput": 1533.94,
+          "worker_latency_ms": {
+            "p50": 0.622,
+            "p95": 0.7815,
+            "p99": 0.8837
+          },
+          "engine_latency_ms": {
+            "p50": 0.6148,
+            "p95": 0.774,
+            "p99": 0.8752
+          },
+          "peak_pending": 4,
+          "classification": {
+            "FAIL": 7221,
+            "PASS": 1239,
+            "REVIEW": 1540
+          },
+          "stored_records": null,
+          "chain_integrity": null,
+          "integrity_verification_seconds": null
+        }
+      ]
+    },
+    {
+      "calls": 10000,
+      "workers": 2,
+      "storage": false,
+      "mode": "hybrid",
+      "median_throughput": 1389.26,
+      "min_throughput": 1387.97,
+      "max_throughput": 1389.74,
+      "capacity_headroom": 1200.32,
+      "runs": [
+        {
+          "calls": 10000,
+          "workers": 2,
+          "mode": "hybrid",
+          "storage": false,
+          "seed": 42,
+          "duration_seconds": 7.2048,
+          "successful": 10000,
+          "errors": 0,
+          "throughput": 1387.97,
+          "worker_latency_ms": {
+            "p50": 1.3307,
+            "p95": 2.7657,
+            "p99": 4.1092
+          },
+          "engine_latency_ms": {
+            "p50": 1.3229,
+            "p95": 2.7581,
+            "p99": 4.087
+          },
+          "peak_pending": 8,
+          "classification": {
+            "FAIL": 7221,
+            "PASS": 1239,
+            "REVIEW": 1540
+          },
+          "stored_records": null,
+          "chain_integrity": null,
+          "integrity_verification_seconds": null
+        },
+        {
+          "calls": 10000,
+          "workers": 2,
+          "mode": "hybrid",
+          "storage": false,
+          "seed": 42,
+          "duration_seconds": 7.1956,
+          "successful": 10000,
+          "errors": 0,
+          "throughput": 1389.74,
+          "worker_latency_ms": {
+            "p50": 1.2629,
+            "p95": 3.0847,
+            "p99": 4.8194
+          },
+          "engine_latency_ms": {
+            "p50": 1.255,
+            "p95": 3.0697,
+            "p99": 4.8032
+          },
+          "peak_pending": 8,
+          "classification": {
+            "FAIL": 7221,
+            "PASS": 1239,
+            "REVIEW": 1540
+          },
+          "stored_records": null,
+          "chain_integrity": null,
+          "integrity_verification_seconds": null
+        },
+        {
+          "calls": 10000,
+          "workers": 2,
+          "mode": "hybrid",
+          "storage": false,
+          "seed": 42,
+          "duration_seconds": 7.1981,
+          "successful": 10000,
+          "errors": 0,
+          "throughput": 1389.26,
+          "worker_latency_ms": {
+            "p50": 1.3,
+            "p95": 2.9112,
+            "p99": 4.2963
+          },
+          "engine_latency_ms": {
+            "p50": 1.2919,
+            "p95": 2.9024,
+            "p99": 4.2773
+          },
+          "peak_pending": 8,
+          "classification": {
+            "FAIL": 7221,
+            "PASS": 1239,
+            "REVIEW": 1540
+          },
+          "stored_records": null,
+          "chain_integrity": null,
+          "integrity_verification_seconds": null
+        }
+      ]
+    },
+    {
+      "calls": 10000,
+      "workers": 4,
+      "storage": false,
+      "mode": "hybrid",
+      "median_throughput": 1394.24,
+      "min_throughput": 1388.19,
+      "max_throughput": 1400.83,
+      "capacity_headroom": 1204.62,
+      "runs": [
+        {
+          "calls": 10000,
+          "workers": 4,
+          "mode": "hybrid",
+          "storage": false,
+          "seed": 42,
+          "duration_seconds": 7.2036,
+          "successful": 10000,
+          "errors": 0,
+          "throughput": 1388.19,
+          "worker_latency_ms": {
+            "p50": 2.4832,
+            "p95": 6.1026,
+            "p99": 8.2535
+          },
+          "engine_latency_ms": {
+            "p50": 2.4744,
+            "p95": 6.0802,
+            "p99": 8.1979
+          },
+          "peak_pending": 16,
+          "classification": {
+            "FAIL": 7221,
+            "REVIEW": 1540,
+            "PASS": 1239
+          },
+          "stored_records": null,
+          "chain_integrity": null,
+          "integrity_verification_seconds": null
+        },
+        {
+          "calls": 10000,
+          "workers": 4,
+          "mode": "hybrid",
+          "storage": false,
+          "seed": 42,
+          "duration_seconds": 7.1386,
+          "successful": 10000,
+          "errors": 0,
+          "throughput": 1400.83,
+          "worker_latency_ms": {
+            "p50": 2.4732,
+            "p95": 5.9525,
+            "p99": 8.2015
+          },
+          "engine_latency_ms": {
+            "p50": 2.463,
+            "p95": 5.9374,
+            "p99": 8.16
+          },
+          "peak_pending": 16,
+          "classification": {
+            "FAIL": 7221,
+            "PASS": 1239,
+            "REVIEW": 1540
+          },
+          "stored_records": null,
+          "chain_integrity": null,
+          "integrity_verification_seconds": null
+        },
+        {
+          "calls": 10000,
+          "workers": 4,
+          "mode": "hybrid",
+          "storage": false,
+          "seed": 42,
+          "duration_seconds": 7.1723,
+          "successful": 10000,
+          "errors": 0,
+          "throughput": 1394.24,
+          "worker_latency_ms": {
+            "p50": 2.4681,
+            "p95": 6.0293,
+            "p99": 8.2374
+          },
+          "engine_latency_ms": {
+            "p50": 2.458,
+            "p95": 6.0128,
+            "p99": 8.2006
+          },
+          "peak_pending": 16,
+          "classification": {
+            "PASS": 1239,
+            "FAIL": 7221,
+            "REVIEW": 1540
+          },
+          "stored_records": null,
+          "chain_integrity": null,
+          "integrity_verification_seconds": null
+        }
+      ]
+    }
+  ]
+}
