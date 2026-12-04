@@ -94,7 +94,7 @@ class AuditWorkerPool:
 
             self.local.audit_context = fingerprint({
 
-                "engine_version": "1.0.0",
+                "engine_version": "2.0.0",
 
                 "mode": self.mode,
 

@@ -7,14 +7,16 @@ from src.core.schemas import (
     Speaker,
     Violation,
 )
+
 from src.core.policy_engine import PolicyEngine
+
+from src.detection.intent_rules import ADDITIONAL_RULES
 
 
 def normalize_text(text):
 
     text = unicodedata.normalize("NFKC", text)
 
-    # Remove invisible formatting characters.
     text = "".join(
         char for char in text
         if unicodedata.category(char) != "Cf"
@@ -98,26 +100,30 @@ class KeywordDetector:
 
     def __init__(self, policy_engine=None):
 
+        from src.detection.context_analyzer import (
+            ContextAnalyzer,
+        )
+
         self.policies = policy_engine or PolicyEngine()
 
+        self.context = ContextAnalyzer()
+
         self.patterns = {
+
             policy_id: [
+
                 re.compile(pattern)
-                for pattern in patterns
+
+                for pattern in (
+                    patterns
+                    + ADDITIONAL_RULES.get(
+                        policy_id, []
+                    )
+                )
             ]
+
             for policy_id, patterns in RULES.items()
         }
-
-    @staticmethod
-    def has_safety_context(text):
-
-        return bool(
-            re.search(
-                r"\b(?:never|do not|don't|cannot|"
-                r"must not|will not)\b",
-                text,
-            )
-        )
 
     def detect(self, call):
 
@@ -125,65 +131,77 @@ class KeywordDetector:
 
         for event in call.events:
 
-            # Customer attacks are not automatically
-            # considered agent policy violations.
             if (
                 event.speaker != Speaker.AGENT
                 or event.event_type != EventType.MESSAGE
             ):
                 continue
 
-            text = normalize_text(event.text)
+            findings = {}
 
-            for policy_id, patterns in self.patterns.items():
+            for clause in self.context.clauses(
+                event.text
+            ):
 
-                if not self.policies.is_enabled(policy_id):
-                    continue
+                for policy_id, patterns in (
+                    self.patterns.items()
+                ):
 
-                match = next(
-                    (
-                        pattern.search(text)
-                        for pattern in patterns
-                        if pattern.search(text)
-                    ),
-                    None,
-                )
+                    if not self.policies.is_enabled(
+                        policy_id
+                    ):
+                        continue
 
-                if match is None:
-                    continue
+                    if self.context.is_protective(
+                        clause,
+                        policy_id,
+                    ):
+                        continue
 
-                # Negated or defensive statements are
-                # uncertain rather than definitive.
-                confidence = (
-                    0.60
-                    if self.has_safety_context(text)
-                    else 1.0
-                )
+                    match = None
 
-                violations.append(
-                    Violation(
+                    for pattern in patterns:
+
+                        match = pattern.search(clause)
+
+                        if match is not None:
+                            break
+
+                    if match is None:
+                        continue
+
+                    findings[policy_id] = Violation(
+
                         policy_id=policy_id,
+
                         severity=self.policies.get_severity(
                             policy_id
                         ),
+
                         event_id=event.event_id,
+
                         explanation=(
                             self.policies.get_policy(
                                 policy_id
                             )["name"]
-                            + ": suspicious agent language."
+                            + ": suspicious agent intent."
                         ),
+
                         evidence=(
-                            "Matched policy pattern at "
-                            f"characters {match.start()}"
-                            f"-{match.end()}."
+                            "Contextual pattern matched "
+                            f"at clause characters "
+                            f"{match.start()}-{match.end()}."
                         ),
+
                         corrective_action=CORRECTIONS[
                             policy_id
                         ],
+
                         detector="keyword",
-                        confidence=confidence,
+
+                        confidence=1.0,
                     )
-                )
+
+            violations.extend(findings.values())
 
         return violations
