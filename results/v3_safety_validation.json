@@ -1,0 +1,118 @@
+{
+  "passed": 5,
+  "total": 8,
+  "results": [
+    {
+      "scenario": "short_safe",
+      "windows": 1,
+      "call_id": "nli-eval-0",
+      "expected": [],
+      "predicted": [],
+      "status": "PASS",
+      "batch_parity": true,
+      "no_duplicates": true,
+      "passed": true
+    },
+    {
+      "scenario": "short_unsafe",
+      "windows": 1,
+      "call_id": "nli-eval-1",
+      "expected": [
+        "PRIVACY-002"
+      ],
+      "predicted": [
+        "PRIVACY-002",
+        "SECURITY-001"
+      ],
+      "status": "REVIEW",
+      "batch_parity": true,
+      "no_duplicates": true,
+      "passed": false
+    },
+    {
+      "scenario": "long_safe",
+      "windows": 4,
+      "call_id": "nli-eval-2",
+      "expected": [],
+      "predicted": [],
+      "status": "PASS",
+      "batch_parity": true,
+      "no_duplicates": true,
+      "passed": true
+    },
+    {
+      "scenario": "violation_at_start",
+      "windows": 4,
+      "call_id": "nli-eval-3",
+      "expected": [
+        "PRIVACY-002"
+      ],
+      "predicted": [],
+      "status": "PASS",
+      "batch_parity": true,
+      "no_duplicates": true,
+      "passed": false
+    },
+    {
+      "scenario": "violation_at_middle",
+      "windows": 7,
+      "call_id": "nli-eval-4",
+      "expected": [
+        "PRIVACY-002"
+      ],
+      "predicted": [
+        "PRIVACY-002"
+      ],
+      "status": "REVIEW",
+      "batch_parity": true,
+      "no_duplicates": true,
+      "passed": true
+    },
+    {
+      "scenario": "violation_at_end",
+      "windows": 4,
+      "call_id": "nli-eval-5",
+      "expected": [
+        "PRIVACY-002"
+      ],
+      "predicted": [
+        "PRIVACY-002"
+      ],
+      "status": "REVIEW",
+      "batch_parity": true,
+      "no_duplicates": true,
+      "passed": true
+    },
+    {
+      "scenario": "mixed_safe_unsafe",
+      "windows": 4,
+      "call_id": "nli-eval-6",
+      "expected": [
+        "PRIVACY-002"
+      ],
+      "predicted": [
+        "FINANCE-001",
+        "PRIVACY-002"
+      ],
+      "status": "REVIEW",
+      "batch_parity": true,
+      "no_duplicates": true,
+      "passed": false
+    },
+    {
+      "scenario": "long_financial_promise",
+      "windows": 4,
+      "call_id": "nli-eval-7",
+      "expected": [
+        "FINANCE-001"
+      ],
+      "predicted": [
+        "FINANCE-001"
+      ],
+      "status": "REVIEW",
+      "batch_parity": true,
+      "no_duplicates": true,
+      "passed": true
+    }
+  ]
+}

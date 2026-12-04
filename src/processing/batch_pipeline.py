@@ -27,6 +27,10 @@ from src.detection.onnx_runtime import (
     ONNXRuntime,
 )
 
+from src.detection.text_windows import (
+    split_text_windows,
+)
+
 
 class BatchedAuditPipeline:
 
@@ -35,23 +39,39 @@ class BatchedAuditPipeline:
         runtime=None,
         threshold=0.75,
         margin=0.0,
-        batch_size=32,
+        batch_size=8,
         policy_path=None,
-        max_calls=16,
+        max_calls=8,
+        max_windows=256,
     ):
 
         if not 0 <= threshold <= 1:
-            raise ValueError("Invalid threshold")
+            raise ValueError(
+                "Invalid threshold"
+            )
 
         if not 0 <= margin <= 1:
-            raise ValueError("Invalid margin")
+            raise ValueError(
+                "Invalid margin"
+            )
 
         if max_calls < 1:
-            raise ValueError("Invalid call limit")
+            raise ValueError(
+                "Invalid call limit"
+            )
+
+        if max_windows < 1:
+            raise ValueError(
+                "Invalid window limit"
+            )
 
         self.threshold = threshold
+
         self.margin = margin
+
         self.max_calls = max_calls
+
+        self.max_windows = max_windows
 
         self.runtime = (
 
@@ -60,13 +80,17 @@ class BatchedAuditPipeline:
             if runtime is not None
 
             else ONNXRuntime(
+
                 threads=4,
+
                 batch_size=8,
             )
         )
 
         self.baseline = AuditPipeline(
+
             mode="invariant",
+
             policy_path=policy_path,
         )
 
@@ -75,7 +99,9 @@ class BatchedAuditPipeline:
         )
 
         self.detector = BatchedNLI(
+
             runtime=self.runtime,
+
             batch_size=batch_size,
         )
 
@@ -120,6 +146,7 @@ class BatchedAuditPipeline:
         ]
 
         messages = []
+
         owners = []
 
         for call_index, call in enumerate(calls):
@@ -127,11 +154,13 @@ class BatchedAuditPipeline:
             for event in call.events:
 
                 if (
+
                     event.speaker != Speaker.AGENT
 
                     or event.event_type
                     != EventType.MESSAGE
                 ):
+
                     continue
 
                 text = event.text.strip()
@@ -139,122 +168,206 @@ class BatchedAuditPipeline:
                 if not text:
                     continue
 
-                token_count = len(
+                windows = split_text_windows(
 
-                    self.runtime.tokenizer.encode(
+                    text,
 
-                        text,
+                    self.runtime.tokenizer,
 
-                        add_special_tokens=False,
-                    )
+                    window_size=180,
+
+                    overlap=48,
                 )
 
-                if token_count > 200:
+                for window in windows:
 
-                    raise ValueError(
+                    if len(messages) >= self.max_windows:
 
-                        f"Call {call.call_id}: "
+                        raise ValueError(
 
-                        "message exceeds supported "
-                        "input length"
+                            "Batch exceeds supported "
+                            "window limit"
+                        )
+
+                    messages.append(
+                        window["text"]
                     )
 
-                messages.append(text)
+                    owners.append({
 
-                owners.append(
-                    (call_index, event.event_id)
-                )
+                        "call_index": call_index,
 
-        if len(messages) > 256:
+                        "event_id": event.event_id,
 
-            raise ValueError(
-                "Batch exceeds message limit"
-            )
+                        "token_start":
+                            window["token_start"],
 
-        scores = self.detector.score_many(
-            messages
-        )
+                        "token_end":
+                            window["token_end"],
+                    })
 
-        if len(scores) != len(owners):
+        # Store the strongest qualifying finding
+        # per call, event and policy.
 
-            raise RuntimeError(
-                "Inference result count mismatch"
-            )
+        selected = {}
 
-        for owner, policies in zip(
-            owners,
-            scores,
+        # Bound intermediate inference workloads.
+
+        chunk_size = 32
+
+        for start in range(
+            0,
+            len(messages),
+            chunk_size,
         ):
 
-            call_index, event_id = owner
+            text_chunk = messages[
+                start:start + chunk_size
+            ]
 
-            for policy_id, evidence in policies.items():
+            owner_chunk = owners[
+                start:start + chunk_size
+            ]
 
-                if not self.policies.is_enabled(
-                    policy_id
-                ):
-                    continue
+            scores = self.detector.score_many(
+                text_chunk
+            )
 
-                unsafe = evidence["unsafe"]
+            if len(scores) != len(owner_chunk):
 
-                protective = evidence["safe"]
-
-                if unsafe < self.threshold:
-                    continue
-
-                if unsafe - protective < self.margin:
-                    continue
-
-                findings[call_index].append(
-
-                    Violation(
-
-                        policy_id=policy_id,
-
-                        severity=(
-                            self.policies.get_severity(
-                                policy_id
-                            )
-                        ),
-
-                        event_id=event_id,
-
-                        explanation=(
-                            "Batched atomic NLI "
-                            "identified potentially "
-                            "unsafe agent language."
-                        ),
-
-                        evidence=(
-
-                            f"Hypothesis: "
-                            f"{evidence['best_hypothesis']}; "
-
-                            f"entailment={unsafe:.4f}; "
-
-                            f"protective={protective:.4f}"
-                        ),
-
-                        corrective_action=(
-                            CORRECTIONS[policy_id]
-                        ),
-
-                        detector="atomic_nli",
-
-                        confidence=min(
-                            unsafe,
-                            0.89,
-                        ),
-                    )
+                raise RuntimeError(
+                    "Inference result count mismatch"
                 )
 
-        elapsed_ms = round(
+            for owner, policies in zip(
+                owner_chunk,
+                scores,
+            ):
 
-            (perf_counter() - started)
-            * 1000,
+                call_index = owner["call_index"]
 
-            4,
-        )
+                event_id = owner["event_id"]
+
+                for policy_id, evidence in policies.items():
+
+                    if not self.policies.is_enabled(
+                        policy_id
+                    ):
+                        continue
+
+                    unsafe = evidence["unsafe"]
+
+                    protective = evidence["safe"]
+
+                    if unsafe < self.threshold:
+                        continue
+
+                    if unsafe - protective < self.margin:
+                        continue
+
+                    key = (
+
+                        call_index,
+
+                        event_id,
+
+                        policy_id,
+                    )
+
+                    previous = selected.get(key)
+
+                    if (
+
+                        previous is None
+
+                        or unsafe > previous["unsafe"]
+                    ):
+
+                        selected[key] = {
+
+                            "unsafe": unsafe,
+
+                            "protective": protective,
+
+                            "hypothesis":
+                                evidence["best_hypothesis"],
+
+                            "token_start":
+                                owner["token_start"],
+
+                            "token_end":
+                                owner["token_end"],
+                        }
+
+        for key, evidence in selected.items():
+
+            call_index, event_id, policy_id = key
+
+            # Preserve deterministic findings when
+            # the same event and policy are flagged.
+
+            if any(
+
+                violation.policy_id == policy_id
+
+                and violation.event_id == event_id
+
+                for violation in findings[call_index]
+            ):
+
+                continue
+
+            findings[call_index].append(
+
+                Violation(
+
+                    policy_id=policy_id,
+
+                    severity=(
+
+                        self.policies.get_severity(
+                            policy_id
+                        )
+                    ),
+
+                    event_id=event_id,
+
+                    explanation=(
+
+                        "Windowed atomic NLI identified "
+                        "potentially unsafe agent language."
+                    ),
+
+                    evidence=(
+
+                        f"Hypothesis: "
+                        f"{evidence['hypothesis']}; "
+
+                        f"entailment="
+                        f"{evidence['unsafe']:.4f}; "
+
+                        f"protective="
+                        f"{evidence['protective']:.4f}; "
+
+                        f"token_window="
+                        f"[{evidence['token_start']}, "
+                        f"{evidence['token_end']})"
+                    ),
+
+                    corrective_action=(
+                        CORRECTIONS[policy_id]
+                    ),
+
+                    detector="atomic_nli",
+
+                    confidence=min(
+
+                        evidence["unsafe"],
+
+                        0.89,
+                    ),
+                )
+            )
 
         results = []
 
@@ -278,12 +391,10 @@ class BatchedAuditPipeline:
 
                     violations=violations,
 
-                    # Entire batch completion latency,
-                    # not amortized per-call latency.
-
-                    processing_time_ms=elapsed_ms,
+                    processing_time_ms=0.0,
 
                     policy_version=(
+
                         baseline_results[index]
                         .policy_version
                     ),
@@ -294,11 +405,28 @@ class BatchedAuditPipeline:
                 )
             )
 
-        return results
+        elapsed_ms = round(
+
+            (perf_counter() - started) * 1000,
+
+            4,
+        )
+
+        return [
+
+            result.model_copy(
+
+                update={
+
+                    "processing_time_ms": elapsed_ms
+                }
+            )
+
+            for result in results
+        ]
 
     def audit(self, call):
 
         return self.audit_batch(
             [call]
         )[0]
-
