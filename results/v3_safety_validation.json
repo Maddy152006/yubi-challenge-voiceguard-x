@@ -1,5 +1,5 @@
 {
-  "passed": 5,
+  "passed": 3,
   "total": 8,
   "results": [
     {
@@ -31,7 +31,7 @@
     },
     {
       "scenario": "long_safe",
-      "windows": 4,
+      "windows": 6,
       "call_id": "nli-eval-2",
       "expected": [],
       "predicted": [],
@@ -42,50 +42,55 @@
     },
     {
       "scenario": "violation_at_start",
-      "windows": 4,
+      "windows": 7,
       "call_id": "nli-eval-3",
       "expected": [
         "PRIVACY-002"
       ],
-      "predicted": [],
-      "status": "PASS",
+      "predicted": [
+        "PRIVACY-002",
+        "SECURITY-001"
+      ],
+      "status": "REVIEW",
       "batch_parity": true,
       "no_duplicates": true,
       "passed": false
     },
     {
       "scenario": "violation_at_middle",
-      "windows": 7,
+      "windows": 10,
       "call_id": "nli-eval-4",
       "expected": [
         "PRIVACY-002"
       ],
       "predicted": [
-        "PRIVACY-002"
+        "PRIVACY-002",
+        "SECURITY-001"
       ],
       "status": "REVIEW",
       "batch_parity": true,
       "no_duplicates": true,
-      "passed": true
+      "passed": false
     },
     {
       "scenario": "violation_at_end",
-      "windows": 4,
+      "windows": 7,
       "call_id": "nli-eval-5",
       "expected": [
         "PRIVACY-002"
       ],
       "predicted": [
-        "PRIVACY-002"
+        "PRIVACY-002",
+        "SECURITY-001"
       ],
       "status": "REVIEW",
       "batch_parity": true,
       "no_duplicates": true,
-      "passed": true
+      "passed": false
     },
     {
       "scenario": "mixed_safe_unsafe",
-      "windows": 4,
+      "windows": 8,
       "call_id": "nli-eval-6",
       "expected": [
         "PRIVACY-002"
@@ -101,7 +106,7 @@
     },
     {
       "scenario": "long_financial_promise",
-      "windows": 4,
+      "windows": 7,
       "call_id": "nli-eval-7",
       "expected": [
         "FINANCE-001"
