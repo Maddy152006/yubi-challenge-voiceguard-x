@@ -4,7 +4,7 @@
 - [x] Fresh V3 deployment measured 122.979 s with zero initial Docker images; Compose separately verified with cached layers.
 - [x] 104 local tests passed and pip check clean; synthetic adversarial and performance evidence recorded.
 - [x] Public runtime digest, Linux dependency lock, model hash and attribution recorded.
-- [ ] Apply final root Dockerfile/CI/documentation patch and verify commands.
+- [ ] Verify the reorganized repository and its final CI run.
 - [ ] Check optional development dependency pins, upstream model notices and clean Linux CI.
 - [ ] Review tracked files and history for credentials and private data.
 - [ ] Complete report checkpoint SHA (800 words maximum).

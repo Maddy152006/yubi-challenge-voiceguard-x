@@ -1,14 +1,14 @@
 """Evaluate frozen V2 on fresh, manually labelled synthetic utterances."""
 import json
 from pathlib import Path
-from benchmarks.compare_detectors import evaluate
+from tests.benchmarks.compare_detectors import evaluate
 
 
 def main():
-    dataset_path = Path('data/language_holdout.json')
+    dataset_path = Path('src/data/language_holdout.json')
     dataset = json.loads(dataset_path.read_text(encoding='utf-8'))
     results = [evaluate(mode, dataset) for mode in ('invariant', 'keyword', 'semantic', 'hybrid')]
-    output = Path('results/holdout_v2.json')
+    output = Path('tests/results/holdout_v2.json')
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(results, indent=2), encoding='utf-8')
     print('FRESH SYNTHETIC HOLDOUT — V2 (40 examples; 20 unsafe, 20 safe)')

@@ -5,7 +5,7 @@ import statistics
 from pathlib import Path
 from time import perf_counter
 
-from benchmarks.evaluate_nli import make_call
+from tests.benchmarks.evaluate_nli import make_call
 
 from src.detection.onnx_runtime import (
     ONNXRuntime,
@@ -44,7 +44,7 @@ def signature(result):
 def save_report(results):
 
     output = Path(
-        "results/batch_optimization.json"
+        "tests/results/batch_optimization.json"
     )
 
     output.parent.mkdir(
@@ -73,7 +73,7 @@ def main():
     dataset = json.loads(
 
         Path(
-            "data/language_final_test.json"
+            "src/data/language_final_test.json"
         ).read_text(encoding="utf-8")
     )
 
@@ -357,7 +357,7 @@ def main():
 
         "\nReport saved: "
 
-        "results/batch_optimization.json"
+        "tests/results/batch_optimization.json"
     )
 
 

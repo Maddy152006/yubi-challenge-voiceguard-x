@@ -11,7 +11,7 @@ from src.simulation.call_generator import CallGenerator
 
 def load_dataset():
 
-    path = Path("data/language_evaluation.json")
+    path = Path("src/data/language_evaluation.json")
 
     return json.loads(
         path.read_text(encoding="utf-8")
@@ -269,7 +269,7 @@ def main():
         )
 
     path = Path(
-        "results/detector_comparison.json"
+        "tests/results/detector_comparison.json"
     )
 
     path.parent.mkdir(

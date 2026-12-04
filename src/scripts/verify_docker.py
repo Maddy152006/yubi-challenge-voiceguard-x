@@ -12,7 +12,7 @@ def main():
     def remaining():
         return max(0.001, LIMIT - (time.monotonic() - start))
     try:
-        subprocess.run(['docker', 'build', '-f', 'Dockerfile.hybrid', '-t', IMAGE, '.'], check=True, timeout=remaining())
+        subprocess.run(['docker', 'build', '-f', 'src/deployment/Dockerfile.hybrid', '-t', IMAGE, '.'], check=True, timeout=remaining())
         result = subprocess.run(['docker', 'run', '--rm', IMAGE], check=True,
                                 timeout=remaining(), capture_output=True, text=True)
         print(result.stdout, flush=True)

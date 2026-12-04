@@ -26,7 +26,7 @@ htmlcov/
 *.p12
 **/credentials.json
 **/token.json
-deployment/runtime/model/
-deployment/runtime/tokenizer/
+src/deployment/runtime/model/
+src/deployment/runtime/tokenizer/
 
 PATCH_INSTRUCTIONS.md

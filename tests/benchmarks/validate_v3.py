@@ -3,7 +3,7 @@ import json
 
 from pathlib import Path
 
-from benchmarks.evaluate_nli import make_call
+from tests.benchmarks.evaluate_nli import make_call
 
 from src.detection.onnx_runtime import (
     ONNXRuntime,
@@ -325,7 +325,7 @@ def main():
         )
 
     output = Path(
-        "results/v3_safety_validation.json"
+        "tests/results/v3_safety_validation.json"
     )
 
     output.parent.mkdir(

@@ -11,3 +11,8 @@ models
 .pytest_cache
 .env
 *.zip
+**/.env*
+**/*.pem
+**/*.key
+src/deployment/runtime/model
+src/deployment/runtime/tokenizer

@@ -195,7 +195,7 @@ def main():
 
     parser.add_argument(
         "--output",
-        default="results/performance.json",
+        default="tests/results/performance.json",
     )
 
     args = parser.parse_args()

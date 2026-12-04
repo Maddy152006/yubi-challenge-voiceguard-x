@@ -43,7 +43,7 @@ def integrity():
 def benchmarks():
     reports = {}
     for name in ['detector_comparison_v1','detector_comparison_v2','stress_100k_v1','stress_100k_v2','storage_performance_v1','holdout_v2','onnx_optimization_recovered','batch_optimization','final_v3_benchmark_20261204_203832_120364','v3_safety_validation']:
-        path = ROOT / 'results' / (name + '.json')
+        path = ROOT / 'tests' / 'results' / (name + '.json')
         if path.exists():
             reports[name] = json.loads(path.read_text(encoding='utf-8-sig'))
     return reports
@@ -87,4 +87,4 @@ def replay(request: ReplayRequest):
     except ValueError as error:
         raise HTTPException(400, str(error)) from error
 
-app.mount('/', StaticFiles(directory=ROOT / 'dashboard', html=True), name='dashboard')
+app.mount('/', StaticFiles(directory=ROOT / 'src' / 'dashboard', html=True), name='dashboard')

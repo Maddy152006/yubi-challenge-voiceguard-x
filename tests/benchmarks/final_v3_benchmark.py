@@ -43,7 +43,7 @@ SEED = 20261204
 
 REQUIRED_DAILY_CALLS = 100000
 
-RESULTS_DIR = Path("results")
+RESULTS_DIR = Path("tests/results")
 
 LANGUAGE_REPORT = RESULTS_DIR / (
     "final_v3_benchmark_20261204_203424_771162.json"

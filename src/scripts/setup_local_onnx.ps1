@@ -8,5 +8,5 @@ python -c "from transformers import AutoTokenizer; import os; t=AutoTokenizer.fr
 if ($LASTEXITCODE -ne 0) { throw "Cached tokenizer verification failed" }
 $sha = (Get-FileHash $env:VG_ONNX_MODEL -Algorithm SHA256).Hash.ToLower()
 $manifest = [ordered]@{ model = "cross-encoder/nli-deberta-v3-xsmall"; cached_revision = $env:VG_MODEL_REVISION; onnx_sha256 = $sha; provenance = "Existing local export; cached revision resolved after export." }
-$manifest | ConvertTo-Json | Set-Content -Encoding ascii "results/model_manifest.json"
+$manifest | ConvertTo-Json | Set-Content -Encoding ascii "tests/results/model_manifest.json"
 Write-Host "ONNX ready in this PowerShell session. Revision: $env:VG_MODEL_REVISION"

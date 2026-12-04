@@ -75,8 +75,8 @@ def main():
     args = parser.parse_args()
     model = Path(args.model_dir).resolve()
     tokenizer = model / 'tokenizer'
-    dataset = Path('data/language_final_test.json').resolve()
-    for path in (model / 'deberta_nli.onnx', tokenizer / 'tokenizer.json', dataset, Path('Dockerfile.onnx-lite')):
+    dataset = Path('src/data/language_final_test.json').resolve()
+    for path in (model / 'deberta_nli.onnx', tokenizer / 'tokenizer.json', dataset, Path('src/deployment/Dockerfile.onnx-lite')):
         if not path.is_file():
             raise SystemExit(f'Missing required file: {path}')
     if args.image == args.baseline or args.image in {'voiceguard-x:submission', 'voiceguard-x:onnx', 'voiceguard-x:onnx-backup'}:
@@ -86,14 +86,14 @@ def main():
     lines = lock.strip().splitlines()
     if not lines or any('==' not in line or ' ' in line for line in lines):
         raise RuntimeError('Unexpected dependency lock output')
-    Path('requirements-onnx-runtime-linux.lock.txt').write_text('\n'.join(lines)+'\n', encoding='ascii')
+    Path('src/deployment/requirements-onnx-runtime-linux.lock.txt').write_text('\n'.join(lines)+'\n', encoding='ascii')
     print(f'Pinned {len(lines)} Linux runtime dependencies; lock generated outside timed build.', flush=True)
     mounts = ['--mount', f'type=bind,source={model},target=/opt/voiceguard/model,readonly',
               '--mount', f'type=bind,source={tokenizer},target=/opt/voiceguard/tokenizer,readonly']
     started = perf_counter()
     # Standalone image: do not reuse the old application image or dependency layers.
     # The Python base image can already be cached; model assets are pre-provisioned.
-    run(['docker', 'build', '--no-cache', '-f', 'Dockerfile.onnx-lite', '-t', args.image, '.'])
+    run(['docker', 'build', '--no-cache', '-f', 'src/deployment/Dockerfile.onnx-lite', '-t', args.image, '.'])
     build_seconds = perf_counter() - started
     output = run(['docker', 'run', '--rm', *mounts, args.image], capture=True)
     elapsed = perf_counter() - started
@@ -130,8 +130,8 @@ def main():
               'build_seconds':build_seconds, 'sample_seconds':elapsed-build_seconds,'total_seconds':elapsed,'within_180_seconds':elapsed<=180,
               'sample':sample,'ledger_valid':ledger['valid'],'development_examples':len(old['scores']),'identical_policy_decisions':old['flags']==new['flags'],
               'max_score_difference':delta,'identical_best_hypotheses':same_best,'parity_passed':parity,'model_identity':new['identity']}
-    Path('results').mkdir(exist_ok=True)
-    Path('results/onnx_lite_verification.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    Path('tests/results').mkdir(exist_ok=True)
+    Path('tests/results/onnx_lite_verification.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(report,indent=2))
     if not parity:
         raise SystemExit('PARITY FAILED: preserve the previous image; do not claim equivalent predictions.')

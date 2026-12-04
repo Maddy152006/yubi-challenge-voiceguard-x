@@ -3,7 +3,7 @@
 **Candidate Name:** Madhavan A Ramanujan
 **Institution & Roll Identifier:** VIT Chennai | 23BRS1227
 **GitHub Repository Link:** https://github.com/Maddy152006/yubi-challenge-voiceguard-x
-**Target Commit Hash:** f4688c6693a19f73fc204a341f6c6407c1f6101b (code checkpoint; exact final submission SHA supplied to the coordinator after the documentation commit, since a commit cannot contain its own hash).
+**Target Commit Hash:** [CODE_CHECKPOINT_SHA] (code checkpoint; exact final submission SHA supplied to the coordinator after the documentation commit, since a commit cannot contain its own hash).
 
 ## 1. Problem Definition
 
@@ -32,7 +32,7 @@ Deterministic findings cannot be suppressed by language inference. Sensitive act
 
 ## 6. Empirical Benchmarks & Performance Metrics
 
-Windows 11, Intel Core i7-14650HX, 24 logical CPUs, approximately 32 GB RAM, Python 3.12.6, CPU only. V2 hybrid (seed 42, one worker, no storage): three 100K synthetic-call trials, median 1,181.08 calls/s (814–1,439.42), zero errors. V3.8 (seed 20261204, four threads, eight-call batches, no storage): 128 calls/917 events in 34.04 s, 3.7604 calls/s, P95 batch latency 6.28 s, zero lost reference invariants or batch errors. Earlier ONNX comparison: 1.997× speedup, identical policy/status predictions on 32 calls. V3.8 reused 32-example synthetic development regression: precision 92.86%, recall 81.25%, F1 86.67%, policy F1 83.87%. Integrated ONNX with storage: eight calls, zero execution errors, 0.72 calls/s. Fresh Linux/AMD64 Docker 29.0.0 engine (24 logical CPUs, 15.47 GiB available, zero images): runtime download, build and sample execution 122.979 s (118.976 + 4.003), excluding Docker setup and source acquisition; 3/3 audits, valid ledger. Compose separately passed with cached layers. Another isolated-builder trial took 184.079 s. Reports in `results/`.
+Windows 11, Intel Core i7-14650HX, 24 logical CPUs, approximately 32 GB RAM, Python 3.12.6, CPU only. V2 hybrid (seed 42, one worker, no storage): three 100K synthetic-call trials, median 1,181.08 calls/s (814–1,439.42), zero errors. V3.8 (seed 20261204, four threads, eight-call batches, no storage): 128 calls/917 events in 34.04 s, 3.7604 calls/s, P95 batch latency 6.28 s, zero lost reference invariants or batch errors. Earlier ONNX comparison: 1.997× speedup, identical policy/status predictions on 32 calls. V3.8 reused 32-example synthetic development regression: precision 92.86%, recall 81.25%, F1 86.67%, policy F1 83.87%. Integrated ONNX with storage: eight calls, zero execution errors, 0.72 calls/s. Fresh Linux/AMD64 Docker 29.0.0 engine (24 logical CPUs, 15.47 GiB available, zero images): runtime download, build and sample execution 122.979 s (118.976 + 4.003), excluding Docker setup and source acquisition; 3/3 audits, valid ledger. Compose separately passed with cached layers. Another isolated-builder trial took 184.079 s. Reports in `tests/results/`.
 
 ## 7. Trade-Off Analysis & Scalability Limits
 
@@ -40,4 +40,4 @@ V3's short-run inference rate extrapolates to 7.39 hours/100K, not a sustained s
 
 ## 8. AI Assistance Audit Log (Mandatory)
 
-ChatGPT assisted with code, tests, architecture, benchmarks and debugging; pretrained DeBERTa is used for inference. AI-generated benchmark code passed generator tuples to CallRecord validation, causing a Pydantic error. Unwrapping each tuple and validating inputs before model load fixed it; the rerun completed 128/128 calls. An invalid AI-supplied Docker digest was fixed by inspecting the actual base image. Compound hypotheses and INT8 experiments also failed; atomic hypotheses and ONNX improved measured results. See `docs/AI_ASSISTANCE_LOG.md` for details.
+ChatGPT assisted with code, tests, architecture, benchmarks and debugging; pretrained DeBERTa is used for inference. AI-generated benchmark code passed generator tuples to CallRecord validation, causing a Pydantic error. Unwrapping each tuple and validating inputs before model load fixed it; the rerun completed 128/128 calls. An invalid AI-supplied Docker digest was fixed by inspecting the actual base image. Compound hypotheses and INT8 experiments also failed; atomic hypotheses and ONNX improved measured results. See `src/docs/AI_ASSISTANCE_LOG.md` for details.

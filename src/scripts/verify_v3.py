@@ -6,7 +6,7 @@ from pathlib import Path
 
 LIMIT = 180
 IMAGE = "voiceguard-x:v3-verified"
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def validate(output):

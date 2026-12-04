@@ -7,7 +7,7 @@ from src.core.schemas import Severity
 
 
 DEFAULT_POLICY_PATH = (
-    Path(__file__).resolve().parents[2]
+    Path(__file__).resolve().parents[1]
     / "config"
     / "policies.yaml"
 )

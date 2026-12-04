@@ -212,7 +212,7 @@ def main():
     dataset = json.loads(
 
         Path(
-            "data/language_holdout.json"
+            "src/data/language_holdout.json"
         ).read_text(
             encoding="utf-8"
         )
@@ -239,7 +239,7 @@ def main():
     )
 
     output = Path(
-        "results/nli_v3_experiment.json"
+        "tests/results/nli_v3_experiment.json"
     )
 
     output.parent.mkdir(

@@ -92,7 +92,7 @@ def main():
     dataset = json.loads(
 
         Path(
-            "data/language_holdout.json"
+            "src/data/language_holdout.json"
         ).read_text(encoding="utf-8")
     )
 
@@ -157,7 +157,7 @@ def main():
         records.append(record)
 
     output = Path(
-        "results/nli_diagnostics.json"
+        "tests/results/nli_diagnostics.json"
     )
 
     output.parent.mkdir(

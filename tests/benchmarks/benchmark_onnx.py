@@ -22,13 +22,13 @@ from src.processing.atomic_pipeline import (
     AtomicAuditPipeline,
 )
 
-from benchmarks.evaluate_nli import (
+from tests.benchmarks.evaluate_nli import (
     make_call,
 )
 
 
 OUTPUT = Path(
-    "results/onnx_optimization.json"
+    "tests/results/onnx_optimization.json"
 )
 
 THRESHOLD = 0.75
@@ -935,7 +935,7 @@ def main():
 
         Path(
 
-            "data/language_final_test.json"
+            "src/data/language_final_test.json"
 
         ).read_text(
 

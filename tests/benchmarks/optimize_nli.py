@@ -13,11 +13,11 @@ from src.processing.atomic_pipeline import (
     AtomicAuditPipeline,
 )
 
-from benchmarks.evaluate_nli import make_call
+from tests.benchmarks.evaluate_nli import make_call
 
 
 OUTPUT_PATH = Path(
-    "results/nli_optimization_fp32.json"
+    "tests/results/nli_optimization_fp32.json"
 )
 
 THREAD_CONFIGS = [1, 2, 4]
@@ -514,7 +514,7 @@ def main():
     dataset = json.loads(
 
         Path(
-            "data/language_final_test.json"
+            "src/data/language_final_test.json"
         ).read_text(
             encoding="utf-8"
         )

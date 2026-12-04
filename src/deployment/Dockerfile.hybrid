@@ -1,0 +1,20 @@
+FROM python:3.12.6-slim@sha256:ad48727987b259854d52241fac3bc633574364867b8e20aec305e6e7f4028b26
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 VG_DATABASE=/app/data/voiceguard.db
+WORKDIR /app
+COPY src/deployment/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY src/__init__.py src/run.py src/
+COPY src/api src/api
+COPY src/core src/core
+COPY src/detection src/detection
+COPY src/processing src/processing
+COPY src/simulation src/simulation
+COPY src/storage src/storage
+COPY src/config src/config
+COPY src/dashboard src/dashboard
+COPY src/data/sample_calls.jsonl src/data/sample_calls.jsonl
+COPY tests/results tests/results
+RUN mkdir -p /app/data && useradd --create-home --uid 10001 voiceguard && chown -R voiceguard:voiceguard /app/data
+USER voiceguard
+EXPOSE 8000
+CMD ["python","-m","src.run","--input","src/data/sample_calls.jsonl","--workers","1","--mode","hybrid"]

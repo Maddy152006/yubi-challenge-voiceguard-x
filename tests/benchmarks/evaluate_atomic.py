@@ -3,7 +3,7 @@ import json
 
 from pathlib import Path
 
-from benchmarks.evaluate_nli import (
+from tests.benchmarks.evaluate_nli import (
     evaluate,
 )
 
@@ -21,7 +21,7 @@ def main():
     dataset = json.loads(
 
         Path(
-            "data/language_final_test.json"
+            "src/data/language_final_test.json"
         ).read_text(encoding="utf-8")
     )
 
@@ -88,7 +88,7 @@ def main():
         ))
 
     output = Path(
-        "results/final_language_comparison.json"
+        "tests/results/final_language_comparison.json"
     )
 
     output.write_text(
