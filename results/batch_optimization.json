@@ -1,0 +1,50 @@
+[
+  {
+    "mode": "sequential",
+    "call_batch_size": 1,
+    "hypothesis_batch_size": 8,
+    "throughput": 1.2491540348286732,
+    "duration_seconds": 25.617337099974975,
+    "prediction_parity": true
+  },
+  {
+    "mode": "batched",
+    "call_batch_size": 4,
+    "hypothesis_batch_size": 8,
+    "throughput": 3.6045,
+    "duration_seconds": 8.8778,
+    "speedup": 2.8856,
+    "median_batch_latency_ms": 1105.5752,
+    "prediction_parity": true
+  },
+  {
+    "mode": "batched",
+    "call_batch_size": 4,
+    "hypothesis_batch_size": 32,
+    "throughput": 3.4484,
+    "duration_seconds": 9.2797,
+    "speedup": 2.7606,
+    "median_batch_latency_ms": 1155.0031,
+    "prediction_parity": true
+  },
+  {
+    "mode": "batched",
+    "call_batch_size": 8,
+    "hypothesis_batch_size": 8,
+    "throughput": 3.6912,
+    "duration_seconds": 8.6692,
+    "speedup": 2.955,
+    "median_batch_latency_ms": 2141.9498,
+    "prediction_parity": true
+  },
+  {
+    "mode": "batched",
+    "call_batch_size": 8,
+    "hypothesis_batch_size": 32,
+    "throughput": 3.383,
+    "duration_seconds": 9.459,
+    "speedup": 2.7083,
+    "median_batch_latency_ms": 2363.8404,
+    "prediction_parity": true
+  }
+]

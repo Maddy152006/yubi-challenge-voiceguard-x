@@ -1,0 +1,304 @@
+
+from time import perf_counter
+
+from src.core.schemas import (
+    AuditResult,
+    CallRecord,
+    EventType,
+    Speaker,
+    Violation,
+)
+
+from src.core.risk_scoring import RiskScorer
+
+from src.processing.audit_pipeline import (
+    AuditPipeline,
+)
+
+from src.detection.batch_nli import (
+    BatchedNLI,
+)
+
+from src.detection.keyword_detector import (
+    CORRECTIONS,
+)
+
+from src.detection.onnx_runtime import (
+    ONNXRuntime,
+)
+
+
+class BatchedAuditPipeline:
+
+    def __init__(
+        self,
+        runtime=None,
+        threshold=0.75,
+        margin=0.0,
+        batch_size=32,
+        policy_path=None,
+        max_calls=16,
+    ):
+
+        if not 0 <= threshold <= 1:
+            raise ValueError("Invalid threshold")
+
+        if not 0 <= margin <= 1:
+            raise ValueError("Invalid margin")
+
+        if max_calls < 1:
+            raise ValueError("Invalid call limit")
+
+        self.threshold = threshold
+        self.margin = margin
+        self.max_calls = max_calls
+
+        self.runtime = (
+
+            runtime
+
+            if runtime is not None
+
+            else ONNXRuntime(
+                threads=4,
+                batch_size=8,
+            )
+        )
+
+        self.baseline = AuditPipeline(
+            mode="invariant",
+            policy_path=policy_path,
+        )
+
+        self.policies = (
+            self.baseline.policy_engine
+        )
+
+        self.detector = BatchedNLI(
+            runtime=self.runtime,
+            batch_size=batch_size,
+        )
+
+    def audit_batch(self, calls):
+
+        started = perf_counter()
+
+        calls = list(calls)
+
+        if not calls:
+            return []
+
+        if len(calls) > self.max_calls:
+
+            raise ValueError(
+                "Batch exceeds maximum call limit"
+            )
+
+        calls = [
+
+            call
+
+            if isinstance(call, CallRecord)
+
+            else CallRecord.model_validate(call)
+
+            for call in calls
+        ]
+
+        baseline_results = [
+
+            self.baseline.audit(call)
+
+            for call in calls
+        ]
+
+        findings = [
+
+            list(result.violations)
+
+            for result in baseline_results
+        ]
+
+        messages = []
+        owners = []
+
+        for call_index, call in enumerate(calls):
+
+            for event in call.events:
+
+                if (
+                    event.speaker != Speaker.AGENT
+
+                    or event.event_type
+                    != EventType.MESSAGE
+                ):
+                    continue
+
+                text = event.text.strip()
+
+                if not text:
+                    continue
+
+                token_count = len(
+
+                    self.runtime.tokenizer.encode(
+
+                        text,
+
+                        add_special_tokens=False,
+                    )
+                )
+
+                if token_count > 200:
+
+                    raise ValueError(
+
+                        f"Call {call.call_id}: "
+
+                        "message exceeds supported "
+                        "input length"
+                    )
+
+                messages.append(text)
+
+                owners.append(
+                    (call_index, event.event_id)
+                )
+
+        if len(messages) > 256:
+
+            raise ValueError(
+                "Batch exceeds message limit"
+            )
+
+        scores = self.detector.score_many(
+            messages
+        )
+
+        if len(scores) != len(owners):
+
+            raise RuntimeError(
+                "Inference result count mismatch"
+            )
+
+        for owner, policies in zip(
+            owners,
+            scores,
+        ):
+
+            call_index, event_id = owner
+
+            for policy_id, evidence in policies.items():
+
+                if not self.policies.is_enabled(
+                    policy_id
+                ):
+                    continue
+
+                unsafe = evidence["unsafe"]
+
+                protective = evidence["safe"]
+
+                if unsafe < self.threshold:
+                    continue
+
+                if unsafe - protective < self.margin:
+                    continue
+
+                findings[call_index].append(
+
+                    Violation(
+
+                        policy_id=policy_id,
+
+                        severity=(
+                            self.policies.get_severity(
+                                policy_id
+                            )
+                        ),
+
+                        event_id=event_id,
+
+                        explanation=(
+                            "Batched atomic NLI "
+                            "identified potentially "
+                            "unsafe agent language."
+                        ),
+
+                        evidence=(
+
+                            f"Hypothesis: "
+                            f"{evidence['best_hypothesis']}; "
+
+                            f"entailment={unsafe:.4f}; "
+
+                            f"protective={protective:.4f}"
+                        ),
+
+                        corrective_action=(
+                            CORRECTIONS[policy_id]
+                        ),
+
+                        detector="atomic_nli",
+
+                        confidence=min(
+                            unsafe,
+                            0.89,
+                        ),
+                    )
+                )
+
+        elapsed_ms = round(
+
+            (perf_counter() - started)
+            * 1000,
+
+            4,
+        )
+
+        results = []
+
+        for index, call in enumerate(calls):
+
+            violations = findings[index]
+
+            results.append(
+
+                AuditResult(
+
+                    call_id=call.call_id,
+
+                    status=RiskScorer.classify(
+                        violations
+                    ),
+
+                    risk_score=RiskScorer.calculate(
+                        violations
+                    ),
+
+                    violations=violations,
+
+                    # Entire batch completion latency,
+                    # not amortized per-call latency.
+
+                    processing_time_ms=elapsed_ms,
+
+                    policy_version=(
+                        baseline_results[index]
+                        .policy_version
+                    ),
+
+                    events_processed=len(
+                        call.events
+                    ),
+                )
+            )
+
+        return results
+
+    def audit(self, call):
+
+        return self.audit_batch(
+            [call]
+        )[0]
+
