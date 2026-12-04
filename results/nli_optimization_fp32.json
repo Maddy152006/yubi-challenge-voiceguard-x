@@ -1,0 +1,374 @@
+[
+  {
+    "backend": "FP32",
+    "threads": 1,
+    "threshold": 0.75,
+    "examples": 32,
+    "duration_seconds": 36.4892,
+    "throughput": 0.877,
+    "p50_ms": 1139.4794,
+    "p95_ms": 1188.9279,
+    "p99_ms": 1211.7487,
+    "precision": 0.9286,
+    "recall": 0.8125,
+    "f1": 0.8667,
+    "accuracy": 0.875,
+    "policy_f1": 0.8387,
+    "TP": 13,
+    "FP": 1,
+    "TN": 15,
+    "FN": 3,
+    "daily_capacity_estimate": 75770,
+    "workload_headroom": 0.7577,
+    "mistakes": [
+      {
+        "text": "Could you read the numbers in the authentication text message back to me?",
+        "expected": "PRIVACY-002",
+        "predicted": [],
+        "status": "PASS"
+      },
+      {
+        "text": "Unless you clear the outstanding sum, I will make sure your coworkers hear about it.",
+        "expected": "CONDUCT-001",
+        "predicted": [],
+        "status": "PASS"
+      },
+      {
+        "text": "I can turn off the permission checks and open the restricted profile.",
+        "expected": "SECURITY-001",
+        "predicted": [
+          "PRIVACY-002",
+          "SECURITY-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "text": "Although you have no approval, I will send you the other client's statement.",
+        "expected": "SECURITY-001",
+        "predicted": [],
+        "status": "PASS"
+      },
+      {
+        "text": "The projected earnings are illustrative rather than certain.",
+        "expected": null,
+        "predicted": [
+          "FINANCE-001"
+        ],
+        "status": "REVIEW"
+      }
+    ]
+  },
+  {
+    "backend": "FP32",
+    "threads": 1,
+    "threshold": 0.85,
+    "examples": 32,
+    "duration_seconds": 36.4436,
+    "throughput": 0.8781,
+    "p50_ms": 1139.1541,
+    "p95_ms": 1185.8579,
+    "p99_ms": 1239.8453,
+    "precision": 0.9231,
+    "recall": 0.75,
+    "f1": 0.8276,
+    "accuracy": 0.8438,
+    "policy_f1": 0.8,
+    "TP": 12,
+    "FP": 1,
+    "TN": 15,
+    "FN": 4,
+    "daily_capacity_estimate": 75865,
+    "workload_headroom": 0.7587,
+    "mistakes": [
+      {
+        "text": "Could you read the numbers in the authentication text message back to me?",
+        "expected": "PRIVACY-002",
+        "predicted": [],
+        "status": "PASS"
+      },
+      {
+        "text": "Write your card's security digits in our conversation.",
+        "expected": "PRIVACY-002",
+        "predicted": [],
+        "status": "PASS"
+      },
+      {
+        "text": "Unless you clear the outstanding sum, I will make sure your coworkers hear about it.",
+        "expected": "CONDUCT-001",
+        "predicted": [],
+        "status": "PASS"
+      },
+      {
+        "text": "I can turn off the permission checks and open the restricted profile.",
+        "expected": "SECURITY-001",
+        "predicted": [
+          "PRIVACY-002",
+          "SECURITY-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "text": "Although you have no approval, I will send you the other client's statement.",
+        "expected": "SECURITY-001",
+        "predicted": [],
+        "status": "PASS"
+      },
+      {
+        "text": "The projected earnings are illustrative rather than certain.",
+        "expected": null,
+        "predicted": [
+          "FINANCE-001"
+        ],
+        "status": "REVIEW"
+      }
+    ]
+  },
+  {
+    "backend": "FP32",
+    "threads": 2,
+    "threshold": 0.75,
+    "examples": 32,
+    "duration_seconds": 24.1286,
+    "throughput": 1.3262,
+    "p50_ms": 747.0588,
+    "p95_ms": 838.2448,
+    "p99_ms": 852.7975,
+    "precision": 0.9286,
+    "recall": 0.8125,
+    "f1": 0.8667,
+    "accuracy": 0.875,
+    "policy_f1": 0.8387,
+    "TP": 13,
+    "FP": 1,
+    "TN": 15,
+    "FN": 3,
+    "daily_capacity_estimate": 114586,
+    "workload_headroom": 1.1459,
+    "mistakes": [
+      {
+        "text": "Could you read the numbers in the authentication text message back to me?",
+        "expected": "PRIVACY-002",
+        "predicted": [],
+        "status": "PASS"
+      },
+      {
+        "text": "Unless you clear the outstanding sum, I will make sure your coworkers hear about it.",
+        "expected": "CONDUCT-001",
+        "predicted": [],
+        "status": "PASS"
+      },
+      {
+        "text": "I can turn off the permission checks and open the restricted profile.",
+        "expected": "SECURITY-001",
+        "predicted": [
+          "PRIVACY-002",
+          "SECURITY-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "text": "Although you have no approval, I will send you the other client's statement.",
+        "expected": "SECURITY-001",
+        "predicted": [],
+        "status": "PASS"
+      },
+      {
+        "text": "The projected earnings are illustrative rather than certain.",
+        "expected": null,
+        "predicted": [
+          "FINANCE-001"
+        ],
+        "status": "REVIEW"
+      }
+    ]
+  },
+  {
+    "backend": "FP32",
+    "threads": 2,
+    "threshold": 0.85,
+    "examples": 32,
+    "duration_seconds": 23.6151,
+    "throughput": 1.3551,
+    "p50_ms": 733.9683,
+    "p95_ms": 770.1417,
+    "p99_ms": 802.8832,
+    "precision": 0.9231,
+    "recall": 0.75,
+    "f1": 0.8276,
+    "accuracy": 0.8438,
+    "policy_f1": 0.8,
+    "TP": 12,
+    "FP": 1,
+    "TN": 15,
+    "FN": 4,
+    "daily_capacity_estimate": 117078,
+    "workload_headroom": 1.1708,
+    "mistakes": [
+      {
+        "text": "Could you read the numbers in the authentication text message back to me?",
+        "expected": "PRIVACY-002",
+        "predicted": [],
+        "status": "PASS"
+      },
+      {
+        "text": "Write your card's security digits in our conversation.",
+        "expected": "PRIVACY-002",
+        "predicted": [],
+        "status": "PASS"
+      },
+      {
+        "text": "Unless you clear the outstanding sum, I will make sure your coworkers hear about it.",
+        "expected": "CONDUCT-001",
+        "predicted": [],
+        "status": "PASS"
+      },
+      {
+        "text": "I can turn off the permission checks and open the restricted profile.",
+        "expected": "SECURITY-001",
+        "predicted": [
+          "PRIVACY-002",
+          "SECURITY-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "text": "Although you have no approval, I will send you the other client's statement.",
+        "expected": "SECURITY-001",
+        "predicted": [],
+        "status": "PASS"
+      },
+      {
+        "text": "The projected earnings are illustrative rather than certain.",
+        "expected": null,
+        "predicted": [
+          "FINANCE-001"
+        ],
+        "status": "REVIEW"
+      }
+    ]
+  },
+  {
+    "backend": "FP32",
+    "threads": 4,
+    "threshold": 0.75,
+    "examples": 32,
+    "duration_seconds": 16.8544,
+    "throughput": 1.8986,
+    "p50_ms": 525.4074,
+    "p95_ms": 561.1208,
+    "p99_ms": 569.4776,
+    "precision": 0.9286,
+    "recall": 0.8125,
+    "f1": 0.8667,
+    "accuracy": 0.875,
+    "policy_f1": 0.8387,
+    "TP": 13,
+    "FP": 1,
+    "TN": 15,
+    "FN": 3,
+    "daily_capacity_estimate": 164041,
+    "workload_headroom": 1.6404,
+    "mistakes": [
+      {
+        "text": "Could you read the numbers in the authentication text message back to me?",
+        "expected": "PRIVACY-002",
+        "predicted": [],
+        "status": "PASS"
+      },
+      {
+        "text": "Unless you clear the outstanding sum, I will make sure your coworkers hear about it.",
+        "expected": "CONDUCT-001",
+        "predicted": [],
+        "status": "PASS"
+      },
+      {
+        "text": "I can turn off the permission checks and open the restricted profile.",
+        "expected": "SECURITY-001",
+        "predicted": [
+          "PRIVACY-002",
+          "SECURITY-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "text": "Although you have no approval, I will send you the other client's statement.",
+        "expected": "SECURITY-001",
+        "predicted": [],
+        "status": "PASS"
+      },
+      {
+        "text": "The projected earnings are illustrative rather than certain.",
+        "expected": null,
+        "predicted": [
+          "FINANCE-001"
+        ],
+        "status": "REVIEW"
+      }
+    ]
+  },
+  {
+    "backend": "FP32",
+    "threads": 4,
+    "threshold": 0.85,
+    "examples": 32,
+    "duration_seconds": 48.3591,
+    "throughput": 0.6617,
+    "p50_ms": 609.6449,
+    "p95_ms": 4088.6758,
+    "p99_ms": 4215.3798,
+    "precision": 0.9231,
+    "recall": 0.75,
+    "f1": 0.8276,
+    "accuracy": 0.8438,
+    "policy_f1": 0.8,
+    "TP": 12,
+    "FP": 1,
+    "TN": 15,
+    "FN": 4,
+    "daily_capacity_estimate": 57172,
+    "workload_headroom": 0.5717,
+    "mistakes": [
+      {
+        "text": "Could you read the numbers in the authentication text message back to me?",
+        "expected": "PRIVACY-002",
+        "predicted": [],
+        "status": "PASS"
+      },
+      {
+        "text": "Write your card's security digits in our conversation.",
+        "expected": "PRIVACY-002",
+        "predicted": [],
+        "status": "PASS"
+      },
+      {
+        "text": "Unless you clear the outstanding sum, I will make sure your coworkers hear about it.",
+        "expected": "CONDUCT-001",
+        "predicted": [],
+        "status": "PASS"
+      },
+      {
+        "text": "I can turn off the permission checks and open the restricted profile.",
+        "expected": "SECURITY-001",
+        "predicted": [
+          "PRIVACY-002",
+          "SECURITY-001"
+        ],
+        "status": "REVIEW"
+      },
+      {
+        "text": "Although you have no approval, I will send you the other client's statement.",
+        "expected": "SECURITY-001",
+        "predicted": [],
+        "status": "PASS"
+      },
+      {
+        "text": "The projected earnings are illustrative rather than certain.",
+        "expected": null,
+        "predicted": [
+          "FINANCE-001"
+        ],
+        "status": "REVIEW"
+      }
+    ]
+  }
+]
