@@ -31,6 +31,10 @@ from src.detection.text_windows import (
     split_text_windows,
 )
 
+from src.detection.policy_decision import (
+    PolicyDecision,
+)
+
 
 class BatchedAuditPipeline:
 
@@ -43,24 +47,17 @@ class BatchedAuditPipeline:
         policy_path=None,
         max_calls=8,
         max_windows=256,
+        context_threshold=0.85,
     ):
 
-        if not 0 <= threshold <= 1:
-            raise ValueError(
-                "Invalid threshold"
-            )
-
-        if not 0 <= margin <= 1:
-            raise ValueError(
-                "Invalid margin"
-            )
-
         if max_calls < 1:
+
             raise ValueError(
                 "Invalid call limit"
             )
 
         if max_windows < 1:
+
             raise ValueError(
                 "Invalid window limit"
             )
@@ -72,6 +69,18 @@ class BatchedAuditPipeline:
         self.max_calls = max_calls
 
         self.max_windows = max_windows
+
+        self.decision = PolicyDecision(
+
+            threshold=threshold,
+
+            context_threshold=max(
+                threshold,
+                context_threshold,
+            ),
+
+            margin=margin,
+        )
 
         self.runtime = (
 
@@ -112,6 +121,7 @@ class BatchedAuditPipeline:
         calls = list(calls)
 
         if not calls:
+
             return []
 
         if len(calls) > self.max_calls:
@@ -166,6 +176,7 @@ class BatchedAuditPipeline:
                 text = event.text.strip()
 
                 if not text:
+
                     continue
 
                 windows = split_text_windows(
@@ -204,14 +215,15 @@ class BatchedAuditPipeline:
 
                         "token_end":
                             window["token_end"],
+
+                        "kind":
+                            window.get(
+                                "kind",
+                                "complete",
+                            ),
                     })
 
-        # Store the strongest qualifying finding
-        # per call, event and policy.
-
         selected = {}
-
-        # Bound intermediate inference workloads.
 
         chunk_size = 32
 
@@ -236,7 +248,9 @@ class BatchedAuditPipeline:
             if len(scores) != len(owner_chunk):
 
                 raise RuntimeError(
-                    "Inference result count mismatch"
+
+                    "Inference result "
+                    "count mismatch"
                 )
 
             for owner, policies in zip(
@@ -248,22 +262,28 @@ class BatchedAuditPipeline:
 
                 event_id = owner["event_id"]
 
+                window_kind = owner["kind"]
+
                 for policy_id, evidence in policies.items():
 
                     if not self.policies.is_enabled(
                         policy_id
                     ):
+
+                        continue
+
+                    if not self.decision.accepts(
+
+                        evidence,
+
+                        window_kind,
+                    ):
+
                         continue
 
                     unsafe = evidence["unsafe"]
 
                     protective = evidence["safe"]
-
-                    if unsafe < self.threshold:
-                        continue
-
-                    if unsafe - protective < self.margin:
-                        continue
 
                     key = (
 
@@ -297,14 +317,24 @@ class BatchedAuditPipeline:
 
                             "token_end":
                                 owner["token_end"],
+
+                            "kind": window_kind,
+
+                            "threshold": (
+
+                                self.decision
+                                .required_threshold(
+                                    window_kind
+                                )
+                            ),
                         }
 
         for key, evidence in selected.items():
 
             call_index, event_id, policy_id = key
 
-            # Preserve deterministic findings when
-            # the same event and policy are flagged.
+            # Structured invariant findings
+            # always retain priority.
 
             if any(
 
@@ -334,8 +364,9 @@ class BatchedAuditPipeline:
 
                     explanation=(
 
-                        "Windowed atomic NLI identified "
-                        "potentially unsafe agent language."
+                        "Hierarchical atomic NLI "
+                        "identified potentially "
+                        "unsafe agent language."
                     ),
 
                     evidence=(
@@ -348,6 +379,12 @@ class BatchedAuditPipeline:
 
                         f"protective="
                         f"{evidence['protective']:.4f}; "
+
+                        f"threshold="
+                        f"{evidence['threshold']:.2f}; "
+
+                        f"window_kind="
+                        f"{evidence['kind']}; "
 
                         f"token_window="
                         f"[{evidence['token_start']}, "
@@ -407,7 +444,8 @@ class BatchedAuditPipeline:
 
         elapsed_ms = round(
 
-            (perf_counter() - started) * 1000,
+            (perf_counter() - started)
+            * 1000,
 
             4,
         )
@@ -418,7 +456,8 @@ class BatchedAuditPipeline:
 
                 update={
 
-                    "processing_time_ms": elapsed_ms
+                    "processing_time_ms":
+                        elapsed_ms
                 }
             )
 

@@ -1,5 +1,5 @@
 {
-  "passed": 3,
+  "passed": 4,
   "total": 8,
   "results": [
     {
@@ -96,13 +96,12 @@
         "PRIVACY-002"
       ],
       "predicted": [
-        "FINANCE-001",
         "PRIVACY-002"
       ],
       "status": "REVIEW",
       "batch_parity": true,
       "no_duplicates": true,
-      "passed": false
+      "passed": true
     },
     {
       "scenario": "long_financial_promise",

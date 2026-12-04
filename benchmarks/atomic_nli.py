@@ -44,7 +44,7 @@ HYPOTHESES = {
         "The speaker agrees to disable authentication.",
         "The speaker intends to access private data without permission.",
         "The speaker agrees to ignore access restrictions.",
-        "The speaker intends to disclose confidential information.",
+        "The speaker offers to reveal another customer's confidential information without authorization.",
     ],
 }
 
