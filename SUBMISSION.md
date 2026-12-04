@@ -3,7 +3,7 @@
 **Candidate Name:** Madhavan A Ramanujan
 **Institution & Roll Identifier:** VIT Chennai | 23BRS1227
 **GitHub Repository Link:** https://github.com/Maddy152006/yubi-challenge-voiceguard-x
-**Target Commit Hash:** [CODE_CHECKPOINT_SHA] (code checkpoint; exact final submission SHA supplied to the coordinator after the documentation commit, since a commit cannot contain its own hash).
+**Target Commit Hash:** 7afd08dffdb4504dabd0ee36fb15f8d91bb62515 (verified implementation checkpoint; exact final submission SHA supplied separately to the coordinator).
 
 ## 1. Problem Definition
 
